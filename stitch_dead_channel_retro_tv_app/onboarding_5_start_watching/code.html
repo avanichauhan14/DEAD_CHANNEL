@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — Start Watching</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#F58216',
+        'vintage-gold': '#D9A441',
+        'neon-green': '#45DFA4',
+        'live-red': '#BA1A1A',
+        'on-live-red': '#FFFFFF',
+        'light-primary': '#944A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F58216',
+        'light-on-primary-container': '#301400',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#006C4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00B781',
+        'light-on-tertiary-container': '#002114',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCB',
+        'light-on-surface-variant': '#564336',
+        'light-outline': '#8A7263',
+        'light-outline-variant': '#DDC1B0',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB784',
+        'dark-primary': '#F58216',
+        'dark-on-primary': '#2B1100',
+        'dark-primary-container': '#944A00',
+        'dark-on-primary-container': '#FFDCC6',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5F4100',
+        'dark-on-secondary-container': '#FFDEAA',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#005137',
+        'dark-on-tertiary-container': '#BEFFDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12100E',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#100E0C',
+        'dark-surface-bright': '#383432',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#F5EFEA',
+        'dark-surface-variant': '#564336',
+        'dark-on-surface-variant': '#DDC1B0',
+        'dark-outline': '#A58C7C',
+        'dark-outline-variant': '#3E2D21',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#1E1B19',
+        'dark-inverse-primary': '#944A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'channel-glitch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'channel-glitch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'channel-glitch': 'steps(4, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-background antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-[430px] mx-auto bg-dark-background px-page-margin py-gutter-xl shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Step Progress -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../onboarding_4_add_friends/code.html" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-1.5 flex-1" aria-label="Step 5 of 5">
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+      </div>
+      <span class="font-label text-label-sm text-neon-green tabular-nums shrink-0" data-design-text-token="label-sm">05 / 05</span>
+    </header>
+
+    <!-- Ready State -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-xl py-gutter-xl">
+      <div class="relative">
+        <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-amber-glow shadow-[0_0_32px_rgba(245,130,22,0.45)]">
+          <img id="ready-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDbDEgXScprtUtt1veMjY_hy6m_8xt1xFvJy7ZPNnTln7ZdOK62Ngq8vzN-UAT1xOK1jEggs-fn6HsqTMQda-tVVTjMfz6gLX0OjAJ9myhKZn_tTmDKKNNrcfpaVQlK2_IEJV6fOFEKKXpQn4FGesJngxqY3nXrzJn0dW3TnaW9fyLJlDzJ_bKHhhdklytpta7w2UVNol3NSZikkbq6zxEdD_NiVIWCZFLOx9YPosHcLxx0F-eo" alt="User avatar" class="w-full h-full object-cover">
+        </div>
+        <span class="absolute -bottom-1 -right-1 px-gutter-sm py-0.5 rounded-sm bg-live-red text-on-live-red font-label text-label-sm uppercase" data-design-text-token="label-sm">
+          LIVE
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-neon-green uppercase tracking-wider" data-design-text-token="label-md">
+          SIGNAL LOCKED · CH 01 READY
+        </span>
+        <h1 id="ready-headline" class="font-display text-display-lg-mobile text-dark-on-surface" data-design-text-token="display-lg-mobile">
+          You&#39;re on the air.
+        </h1>
+        <p id="ready-summary" class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-xs mx-auto" data-design-text-token="body-md">
+          Your channels are tuned and your personalized breaking news broadcast is ready.
+        </p>
+      </div>
+    </main>
+
+    <!-- Final Start Watching CTA -->
+    <footer>
+      <a id="start-watching-btn" href="../dead_channel_tv/code.html" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_28px_rgba(245,130,22,0.55)] border border-amber-glow hover:brightness-110">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">power_settings_new</span>
+        <span id="start-watching-label" data-design-text-token="label-lg">Start Watching</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var auth = window.DeadChannelAuth;
+      var api = window.DeadChannelAPI;
+      var btn = document.getElementById('start-watching-btn');
+      var lbl = document.getElementById('start-watching-label');
+      var headline = document.getElementById('ready-headline');
+      var summary = document.getElementById('ready-summary');
+      var avatarImg = document.getElementById('ready-avatar-img');
+
+      (async function init() {
+        if (!auth || !auth.isConfigured()) return;
+        var state = await auth.requireAuth();
+        if (!state.session) return;
+        var profile = state.profile;
+        if (!profile || !Array.isArray(profile.interests) || profile.interests.length < 3) {
+          window.location.replace(auth.ROUTES.interests);
+          return;
+        }
+        var firstName = (profile.full_name || profile.username || 'Friend').split(/\s+/)[0];
+        headline.textContent = "You're on the air, " + firstName + '.';
+        if (profile.avatar_url) avatarImg.src = profile.avatar_url;
+        var chCount = profile.interests.length;
+        summary.textContent = chCount + ' channels tuned and your personalized CRT dial is ready to roll.';
+      })();
+
+      btn.addEventListener('click', async function (e) {
+        if (!auth || !auth.isConfigured()) return;
+        e.preventDefault();
+        lbl.textContent = 'GOING LIVE...';
+        try {
+          await api.updateOwnProfile({ onboarding_completed: true });
+          window.location.href = auth.ROUTES.tv;
+        } catch (err) {
+          auth.showToast(err.message || 'Could not finish onboarding', true);
+          lbl.textContent = 'Start Watching';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

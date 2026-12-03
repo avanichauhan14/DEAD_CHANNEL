@@ -1,0 +1,1632 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#F58216',
+        'vintage-gold': '#D9A441',
+        'neon-green': '#45DFA4',
+        'live-red': '#BA1A1A',
+        'on-live-red': '#FFFFFF',
+        'light-primary': '#944A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F58216',
+        'light-on-primary-container': '#301400',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#006C4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00B781',
+        'light-on-tertiary-container': '#002114',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCB',
+        'light-on-surface-variant': '#564336',
+        'light-outline': '#8A7263',
+        'light-outline-variant': '#DDC1B0',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB784',
+        'dark-primary': '#F58216',
+        'dark-on-primary': '#2B1100',
+        'dark-primary-container': '#944A00',
+        'dark-on-primary-container': '#FFDCC6',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5F4100',
+        'dark-on-secondary-container': '#FFDEAA',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#005137',
+        'dark-on-tertiary-container': '#BEFFDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12100E',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#100E0C',
+        'dark-surface-bright': '#383432',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#F5EFEA',
+        'dark-surface-variant': '#564336',
+        'dark-on-surface-variant': '#DDC1B0',
+        'dark-outline': '#A58C7C',
+        'dark-outline-variant': '#3E2D21',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#1E1B19',
+        'dark-inverse-primary': '#944A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'channel-glitch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'channel-glitch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'channel-glitch': 'steps(4, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.28) 3px,
+        rgba(0, 0, 0, 0.28) 4px
+      );
+    }
+    .crt-vignette {
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.72);
+    }
+    .crt-static-noise {
+      background-image: repeating-radial-gradient(
+        circle at 20% 30%,
+        rgba(255, 255, 255, 0.22) 0,
+        rgba(245, 130, 22, 0.14) 1px,
+        rgba(0, 0, 0, 0.7) 2px
+      );
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-background antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[430px] mx-auto bg-dark-background relative shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header (hidden during Onboarding & Squad Chat) -->
+    <header id="app-header" class="sticky top-0 z-30 bg-dark-background/95 border-b border-dark-outline-variant/50 px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-col items-start">
+          <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true" class="text-vintage-gold mb-0.5 ml-1">
+            <path d="M7 1L13 6L19 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <rect x="4" y="6" width="18" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect>
+          </svg>
+          <span class="font-display text-headline-lg-mobile italic tracking-tight text-dark-on-surface leading-none drop-shadow-[1px_1px_0px_rgba(245,130,22,0.55)]" data-design-text-token="headline-lg-mobile">
+            DEAD CHANNEL
+          </span>
+        </div>
+      </div>
+
+      <button type="button" data-go="profile" aria-label="Open Profile" class="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow">
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-vintage-gold/70 bg-dark-surface-container-high shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVCutZidz5_CZ97d-fryFaQml1OGAAF2-SN48ykx5o5DMBCPPcs3z0Cjp5HAgOeAblUbhPED8iskW2w_t598HQl_dfzXuNVWYBHIV_YweLZaXvOKohNy9cSS64Mjh6fcVLlZgjmmgVHoAukvmdlFZqKlzl5WL147QxGRW51Euda0qjFkbjWu3Ru79l_ioGmjGH3bWWtb0GNcE8N0O6VZbUgs6gLIEBDGNUPp6A3GF4TOiQzKtr" alt="Aryan avatar" class="w-full h-full object-cover">
+        </div>
+        <span role="status" aria-label="Online" class="absolute -bottom-0.5 -right-0.5 block w-3 h-3 rounded-full bg-neon-green ring-2 ring-dark-background"></span>
+      </button>
+    </header>
+
+    <!-- VIEW: TV (Main) -->
+    <main id="view-tv" class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section aria-label="CRT Television Broadcast" class="rounded-xl p-gutter-md bg-gradient-to-b from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest border-2 border-vintage-gold/45 shadow-[0_14px_34px_rgba(0,0,0,0.7)]">
+        <div class="rounded-lg p-gutter-xs bg-dark-surface-container-lowest border border-dark-outline-variant/70">
+          <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden bg-dark-surface-dim">
+            <img id="crt-broadcast-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="News 24 AI personalized broadcast" class="w-full h-full object-cover transition-opacity duration-channel-glitch ease-channel-glitch">
+            <div class="crt-scanlines crt-vignette absolute inset-0 pointer-events-none"></div>
+            <div id="crt-static-overlay" class="crt-static-noise absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-channel-glitch ease-channel-glitch flex items-center justify-center">
+              <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest/90 text-amber-glow border border-amber-glow/50">TUNING...</span>
+            </div>
+            <div class="absolute top-gutter-md right-gutter-md z-10">
+              <span role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-sm bg-live-red text-on-live-red font-label text-label-md uppercase tracking-wider shadow-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-on-live-red" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">LIVE</span>
+              </span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 z-10 bg-dark-surface-container-lowest/90 border-t border-dark-outline-variant/60 px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="crt-tag" class="inline-block px-gutter-sm py-0.5 rounded-sm bg-live-red text-on-live-red font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">BREAKING NEWS</span>
+              </div>
+              <p id="crt-headline" class="font-title text-title-md text-dark-on-surface text-pretty leading-snug" data-design-text-token="title-md">
+                Aryan ne aaj teesri chai pi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Channel details" class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span id="channel-badge" role="status" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md tabular-nums shrink-0">
+            <span data-design-text-token="label-md">CH 01</span>
+          </span>
+          <div class="min-w-0">
+            <h1 id="channel-title" class="font-headline text-headline-md text-dark-on-surface leading-tight" data-design-text-token="headline-md">News 24</h1>
+            <p id="channel-desc" class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Breaking news about your life!</p>
+          </div>
+        </div>
+        <button id="mute-btn" type="button" aria-label="Mute sound" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant hover:border-amber-glow active:scale-95 transition-transform duration-state-change shrink-0">
+          <span id="mute-icon" class="material-symbols-outlined text-[20px]">volume_up</span>
+        </button>
+      </section>
+
+      <section aria-label="Channel switcher" class="grid grid-cols-[auto_1fr_auto] gap-gutter-md items-stretch">
+        <button id="prev-channel-btn" type="button" aria-label="Previous Channel" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-amber-glow/60 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fast_rewind</span>
+        </button>
+        <button id="next-channel-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(245,130,22,0.45)] border border-amber-glow hover:brightness-110 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fast_forward</span>
+          <span data-design-text-token="label-lg">Next Channel</span>
+        </button>
+        <button id="surf-channel-btn" type="button" aria-label="Shuffle Channel" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-amber-glow/60 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shuffle</span>
+        </button>
+      </section>
+
+      <section aria-label="Featured experiences" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <button type="button" data-go="squad" class="h-full text-left flex flex-col rounded-lg bg-dark-surface-container border border-neon-green/50 overflow-hidden hover:border-neon-green transition-colors duration-state-change">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-dark-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVJBY-CQMynMScQZVCE6ASXmyjqZMlV76Ip7OqwuCNM9RIeXgbmpIXMwQLsGa70ra11sJAc7mDEJvq7rxxKr44smQLqC2Gb9YJjfuh4RZ_uWEbsSN0k6X3Bz0kJ63LvpTtTSGMf3j9wq8hulR6py8bky93DuqIRdoA5VxHIGoBmBz5Iq46NjkbyET4TMw48k_u7A72_xkSOajbwhXajxgSN9jDGCxMMKiRu7JbLfD4SWdVqUG2xzao" alt="Group TV" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-neon-green shrink-0" aria-hidden="true">groups</span>
+                <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Group TV</h2>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Shows with your squad</p>
+          </div>
+        </button>
+
+        <button type="button" data-go="saved" class="h-full text-left flex flex-col rounded-lg bg-dark-surface-container border border-amber-glow/60 overflow-hidden hover:border-amber-glow transition-colors duration-state-change">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-dark-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQQERcB9VCaOs3XGVhHNzVNrqSfdamkH4D1s7HBEwjl9AaLw-2NqI0bo6s8zt7uor7E_Hq-UkL2ycir-7ZgD0iA9mMwx9fB-AEya2GinaUvy-hXioDxUS8aO_Cf4pxsJQIJHqf8Jc3xw3xjIaq4Iyi0G-bMONKkyIPE5UP7elYDp8Ew4LorqyepeBh43ouGQYCQjYCdHLT18vMI7d6rgphwzUILXcvfYwg_BFEPwuMElsZBkDTFbSigO7D2Vk" alt="Movie Trailers" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-amber-glow shrink-0" aria-hidden="true">movie</span>
+                <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Movie Trailers</h2>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Your life. Cinematic.</p>
+          </div>
+        </button>
+      </section>
+
+      <section aria-label="Create Your Own Broadcast">
+        <button type="button" data-go="create" class="w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-amber-glow/60 shadow-[0_0_18px_rgba(245,130,22,0.16)] hover:border-amber-glow transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-dark-primary/15 border border-amber-glow/50 flex items-center justify-center text-amber-glow shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_to_queue</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Create Your Own Broadcast</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Turn your day into an AI show</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-amber-glow shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <section aria-label="Tonight&#39;s TV Guide" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Up Next on Your Dial</h2>
+          <span class="font-label text-label-sm text-vintage-gold tabular-nums" data-design-text-token="label-sm">GUIDE</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-ch-idx="1" class="guide-row w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-amber-glow font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">CH 02</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Late Night Roast</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Your weekend texts, live on stage</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">10:00 PM</span>
+          </button>
+
+          <button type="button" data-ch-idx="2" class="guide-row w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-vintage-gold font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">CH 03</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Chai Chronicles</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">24/7 kitchen drama and snacks</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">10:30 PM</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: CREATE YOUR BROADCAST -->
+    <main id="view-create" hidden class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section class="rounded-lg bg-dark-surface-container border border-vintage-gold/45 p-gutter-md relative overflow-hidden">
+        <div class="crt-scanlines absolute inset-0 pointer-events-none opacity-60"></div>
+        <div class="relative z-10 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-amber-glow uppercase tracking-wider">CREATE YOUR BROADCAST</span>
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface leading-tight">WHAT ARE WE WATCHING TODAY?</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Give us the details. We&#39;ll turn your day into a show.</p>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between"><h2 class="font-title text-title-md text-dark-on-surface">Choose Your Genre</h2><span class="font-label text-label-sm text-vintage-gold">SELECT ONE</span></div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="proto-genre p-gutter-md rounded-lg bg-dark-primary/15 border border-amber-glow text-left flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-amber-glow" aria-hidden="true">newspaper</span>
+            <span class="font-title text-title-md text-dark-on-surface">News</span>
+          </button>
+          <button type="button" class="proto-genre p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-dark-on-surface-variant" aria-hidden="true">tv</span>
+            <span class="font-title text-title-md text-dark-on-surface">Entertainment</span>
+          </button>
+          <button type="button" class="proto-genre p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-dark-on-surface-variant" aria-hidden="true">movie</span>
+            <span class="font-title text-title-md text-dark-on-surface">Movie Trailer</span>
+          </button>
+          <button type="button" class="proto-genre p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-dark-on-surface-variant" aria-hidden="true">sports_soccer</span>
+            <span class="font-title text-title-md text-dark-on-surface">Sports Commentary</span>
+          </button>
+          <button type="button" class="proto-genre col-span-2 p-gutter-md rounded-lg bg-dark-surface-container border border-vintage-gold/45 text-left flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-vintage-gold" aria-hidden="true">auto_awesome</span>
+            <span class="font-title text-title-md text-dark-on-surface">Surprise Me</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <label for="proto-story" class="font-title text-title-md text-dark-on-surface">Tell Us What Happened</label>
+        <textarea id="proto-story" rows="4" placeholder="Tell us about something that happened today… a funny moment, an achievement, an awkward situation, or anything interesting." class="w-full p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none resize-none"></textarea>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-dark-on-surface">Choose Your Vibe</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow">Funny</button>
+          <button type="button" class="proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Dramatic</button>
+          <button type="button" class="proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Wholesome</button>
+          <button type="button" class="proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Sarcastic</button>
+          <button type="button" class="proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Random</button>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <label for="proto-extra" class="font-title text-title-md text-dark-on-surface">Extra Details (optional)</label>
+        <input id="proto-extra" type="text" placeholder="Names of friends or extra context (e.g. Kabir, Priya)..." class="w-full px-gutter-md py-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+      </section>
+
+      <button id="proto-generate-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(245,130,22,0.5)] border border-amber-glow">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">live_tv</span>
+        <span>GENERATE MY BROADCAST</span>
+      </button>
+    </main>
+
+    <!-- VIEW: SQUAD -->
+    <main id="view-squad" hidden class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">Squad</h1>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Groups, watch parties &amp; private chats</p>
+        </div>
+        <span class="font-label text-label-sm text-neon-green tabular-nums" data-design-text-token="label-sm">4 ONLINE</span>
+      </section>
+
+      <div class="flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="Squad sections" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-md bg-dark-surface-container-low border border-dark-outline-variant">
+          <button role="tab" id="sq-tab-groups" aria-selected="true" class="py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md">Groups (2)</button>
+          <button role="tab" id="sq-tab-messages" aria-selected="false" class="py-gutter-sm px-gutter-md rounded-sm text-dark-on-surface-variant font-label text-label-md">Messages (2)</button>
+        </div>
+
+        <div id="sq-panel-groups" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <button type="button" data-go="create-group" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md border border-amber-glow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Create Group</span>
+            </button>
+            <button id="p-toggle-join-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface font-label text-label-md border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_scanner</span>
+              <span>Join Group</span>
+            </button>
+          </div>
+
+          <div id="p-join-drawer" hidden class="rounded-lg bg-dark-surface-container border border-amber-glow/50 p-gutter-md flex flex-col gap-gutter-sm">
+            <form id="p-join-form" class="flex items-center gap-gutter-sm">
+              <input id="p-join-input" type="text" placeholder="Code (e.g. RETRO-99)" aria-label="Squad code" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-label text-label-md uppercase focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+              <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md border border-amber-glow">Join</button>
+            </form>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-p-code="RETRO-99" class="p-code-chip px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-vintage-gold/40 font-label text-label-sm text-vintage-gold">RETRO-99</button>
+              <button type="button" data-p-code="CHAI-24" class="p-code-chip px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-vintage-gold/40 font-label text-label-sm text-vintage-gold">CHAI-24</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" data-p-grp-filter="all" class="p-grp-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow">All (2)</button>
+            <button type="button" data-p-grp-filter="live" class="p-grp-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Live Now (1)</button>
+          </div>
+
+          <div id="sq-groups-list" class="flex flex-col gap-gutter-md">
+            <article data-live="true" class="p-group-card rounded-lg bg-dark-surface-container border border-neon-green/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A" alt="Chai &amp; Chaos" class="w-12 h-12 rounded-md object-cover border border-neon-green/60 shrink-0">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 class="font-title text-title-md text-dark-on-surface truncate">Chai &amp; Chaos</h2>
+                    <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm shrink-0">WATCHING</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">8 members · 3 in Group TV</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface">Aryan started CH 01 News 24 — &#34;Breaking: Third chai confirmed.&#34;</p>
+              <footer class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+                  <span>Group Chat</span>
+                </button>
+                <button type="button" data-go="tv" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span>
+                  <span>Start Group TV</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-live="false" class="p-group-card rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBg1MDos8SK7yPZeF0MN-0ZLjBa4w8NpJmNdjMwOiwogaQ3rMIbqrVh08MBuUIKDSQ92yxVsBQCkRKAUbg-2kWZJMNS96AQH5_VHN30Ue7oVx6RmWCJIJ9P0AU8zTCoTLLZT8rJ9wQ-rGE4r2VnzBnWTY5aQo_HuqqQuGcdXWhjvqfP9bo_id4kfvYPJXxCg-VO-tY1BLEG-pnbI8aySVtfLUXsSF8Cs3OOFFIMGvspElzlPq-3Wgo_k1eo2N8" alt="Midnight Cinema" class="w-12 h-12 rounded-md object-cover border border-vintage-gold/50 shrink-0">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 class="font-title text-title-md text-dark-on-surface truncate">Midnight Cinema</h2>
+                    <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0">12m ago</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">5 members · Last seen 12m ago</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface">Priya shared a Movie Trailer: &#34;The Late Assignment.&#34;</p>
+              <footer class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+                  <span>Group Chat</span>
+                </button>
+                <button type="button" data-go="tv" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-amber-glow font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span>
+                  <span>Start Group TV</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <div id="sq-panel-messages" hidden class="flex flex-col gap-gutter-md">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-dark-outline absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="sq-search" type="search" placeholder="Search friends or group chats..." class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-p-msg-filter="all" class="p-msg-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow">All</button>
+              <button type="button" data-p-msg-filter="unread" class="p-msg-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Unread</button>
+            </div>
+            <button id="p-mark-read-btn" type="button" class="font-label text-label-sm text-amber-glow">Mark all read</button>
+          </div>
+          <ul id="sq-chat-list" class="flex flex-col gap-gutter-sm">
+            <li data-chat-name="priya sharma">
+              <button type="button" data-go="squad-chat" class="w-full text-left flex items-center gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-amber-glow/40 hover:border-amber-glow">
+                <div class="relative shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya Sharma" class="w-12 h-12 rounded-full object-cover border border-vintage-gold/60">
+                  <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-neon-green ring-2 ring-dark-surface-container"></span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-dark-on-surface truncate">Priya Sharma</h3>
+                    <span class="font-label text-label-sm text-amber-glow tabular-nums">2m</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <p class="font-body text-body-sm text-dark-on-surface truncate">Wait did News 24 really expose my 2 AM order??</p>
+                    <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm tabular-nums">2</span>
+                  </div>
+                </div>
+              </button>
+            </li>
+            <li data-chat-name="chai &amp; chaos">
+              <button type="button" data-go="squad-chat" class="w-full text-left flex items-center gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A" alt="Chai &amp; Chaos" class="w-12 h-12 rounded-md object-cover border border-neon-green/60 shrink-0">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-dark-on-surface truncate">Chai &amp; Chaos</h3>
+                    <span class="font-label text-label-sm text-amber-glow tabular-nums">14m</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <p class="font-body text-body-sm text-dark-on-surface truncate">Kabir: Start Group TV in 5 mins!</p>
+                    <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm tabular-nums">5</span>
+                  </div>
+                </div>
+              </button>
+            </li>
+            <li data-chat-name="kabir verma">
+              <button type="button" data-go="squad-chat" class="w-full text-left flex items-center gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60">
+                <div class="relative shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir Verma" class="w-12 h-12 rounded-full object-cover border border-dark-outline-variant">
+                  <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-neon-green ring-2 ring-dark-surface-container"></span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-dark-on-surface truncate">Kabir Verma</h3>
+                    <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">1h</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant truncate">Shared a broadcast: CH 02 Late Night Roast</p>
+                </div>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW: SQUAD CHAT -->
+    <div id="view-squad-chat" hidden class="flex-1 flex flex-col">
+      <header class="sticky top-0 z-30 bg-dark-background/95 border-b border-dark-outline-variant/50 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" data-go="squad" aria-label="Back to Squad" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-amber-glow shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A" alt="Chai &amp; Chaos" class="w-10 h-10 rounded-md object-cover border border-neon-green/60 shrink-0">
+          <div class="min-w-0">
+            <h1 class="font-title text-title-md text-dark-on-surface truncate leading-tight">Chai &amp; Chaos</h1>
+            <p class="font-label text-label-sm text-neon-green tabular-nums">8 MEMBERS · 3 ONLINE</p>
+          </div>
+        </div>
+        <button type="button" data-go="tv" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span>
+          <span>Group TV</span>
+        </button>
+      </header>
+
+      <main id="proto-chat-stream" class="flex-1 flex flex-col gap-gutter-md px-page-margin py-gutter-lg">
+        <div class="flex items-end gap-gutter-sm max-w-[85%]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-vintage-gold">Priya</span>
+            <div class="rounded-lg rounded-bl-sm bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm">
+              <p class="font-body text-body-md text-dark-on-surface">Did News 24 seriously just run a breaking story on Aryan&#39;s chai intake??</p>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">9:35 PM</span>
+          </div>
+        </div>
+
+        <div class="flex items-end gap-gutter-sm max-w-[90%]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-neon-green">Kabir shared a broadcast</span>
+            <article class="rounded-lg bg-dark-surface-container border border-amber-glow/50 overflow-hidden">
+              <div class="relative aspect-[16/9] w-full bg-dark-surface-dim">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="News 24 shared broadcast" class="w-full h-full object-cover">
+                <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+                <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-lowest/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">CH 01 · NEWS 24</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="min-w-0">
+                  <h2 class="font-title text-title-md text-dark-on-surface truncate">Aryan ne aaj teesri chai pi.</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">01:42 · Personalized AI clip</p>
+                </div>
+                <button type="button" data-go="tv" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                  <span>Play</span>
+                </button>
+              </div>
+            </article>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">9:36 PM</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-gutter-xs self-end max-w-[82%]">
+          <div class="rounded-lg rounded-br-sm bg-dark-primary-container border border-amber-glow/50 px-gutter-md py-gutter-sm">
+            <p class="font-body text-body-md text-dark-on-primary-container">Hey, it was raining! That third cup was medically necessary.</p>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">9:37 PM</span>
+        </div>
+      </main>
+
+      <div class="sticky bottom-16 z-20 bg-dark-surface-container-low border-t border-dark-outline-variant/60 px-page-margin py-gutter-sm">
+        <form id="proto-chat-form" class="flex items-center gap-gutter-sm">
+          <button type="button" data-go="tv" aria-label="Share broadcast" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-vintage-gold shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tv</span>
+          </button>
+          <input id="proto-chat-input" type="text" placeholder="Message Chai &amp; Chaos..." class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+          <button type="submit" aria-label="Send" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary border border-amber-glow shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW: CREATE GROUP -->
+    <div id="view-create-group" hidden class="flex-1 flex flex-col">
+      <header class="sticky top-0 z-30 bg-dark-background/95 border-b border-dark-outline-variant/50 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" data-go="squad" aria-label="Back to Squad" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-amber-glow shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-dark-on-surface truncate leading-tight">Create Squad Group</h1>
+            <p class="font-label text-label-sm text-amber-glow">NEW WATCH PARTY</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-vintage-gold/50 font-label text-label-sm text-vintage-gold shrink-0">CH GROUP</span>
+      </header>
+
+      <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+        <section class="flex flex-col gap-gutter-xs">
+          <label for="p-grp-name" class="font-title text-title-md text-dark-on-surface">Group Name</label>
+          <input id="p-grp-name" type="text" maxlength="28" placeholder="e.g. Late Night Chai Crew" class="w-full px-gutter-md py-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        </section>
+
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-dark-on-surface">Group Cover</h2>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-cover="../../images/group_chai_club.jpg" class="p-cover-opt p-gutter-xs rounded-lg bg-dark-primary/15 border border-amber-glow flex flex-col items-center gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A" alt="Chai Club" class="w-full h-14 rounded-md object-cover">
+              <span class="font-label text-label-sm text-dark-on-surface">Chai Club</span>
+            </button>
+            <button type="button" data-cover="../../images/group_cinema_squad.jpg" class="p-cover-opt p-gutter-xs rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col items-center gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBg1MDos8SK7yPZeF0MN-0ZLjBa4w8NpJmNdjMwOiwogaQ3rMIbqrVh08MBuUIKDSQ92yxVsBQCkRKAUbg-2kWZJMNS96AQH5_VHN30Ue7oVx6RmWCJIJ9P0AU8zTCoTLLZT8rJ9wQ-rGE4r2VnzBnWTY5aQo_HuqqQuGcdXWhjvqfP9bo_id4kfvYPJXxCg-VO-tY1BLEG-pnbI8aySVtfLUXsSF8Cs3OOFFIMGvspElzlPq-3Wgo_k1eo2N8" alt="Cinema" class="w-full h-14 rounded-md object-cover">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Cinema</span>
+            </button>
+            <button type="button" data-cover="../../images/group_tv_card.jpg" class="p-cover-opt p-gutter-xs rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col items-center gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVJBY-CQMynMScQZVCE6ASXmyjqZMlV76Ip7OqwuCNM9RIeXgbmpIXMwQLsGa70ra11sJAc7mDEJvq7rxxKr44smQLqC2Gb9YJjfuh4RZ_uWEbsSN0k6X3Bz0kJ63LvpTtTSGMf3j9wq8hulR6py8bky93DuqIRdoA5VxHIGoBmBz5Iq46NjkbyET4TMw48k_u7A72_xkSOajbwhXajxgSN9jDGCxMMKiRu7JbLfD4SWdVqUG2xzao" alt="Retro TV" class="w-full h-14 rounded-md object-cover">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Retro TV</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-dark-on-surface">Add Friends</h2>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya" class="w-9 h-9 rounded-full object-cover"><span class="font-title text-title-md text-dark-on-surface">Priya Sharma</span></div>
+              <button type="button" aria-pressed="true" class="p-grp-mem px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm">Added</button>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir" class="w-9 h-9 rounded-full object-cover"><span class="font-title text-title-md text-dark-on-surface">Kabir Verma</span></div>
+              <button type="button" aria-pressed="false" class="p-grp-mem px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAlpFjrn22dsu15j5VoKnr7c2zHIu7dezQ1Rnh6jMT4GOTr1f-2z3OoY8pIiZIMxSrtocsTFRuQTNXTLtjjqDoDbqsYUkh_MvXaJP9VeAFnJqa3-PtD7mqk6EsWulk9ngXJDZleyroo7ThAwRu-A1OqaCRVf8iS3OR1yjZsqBR43iiCtqPuZRq_vbU1V2w6vOfyOH6rPfrtV4ApYNXJsFbkI7soRG3BxpBx-RSftyu1-UE-A2Zx" alt="Zoya" class="w-9 h-9 rounded-full object-cover"><span class="font-title text-title-md text-dark-on-surface">Zoya Khan</span></div>
+              <button type="button" aria-pressed="false" class="p-grp-mem px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+            </div>
+          </div>
+        </section>
+
+        <button id="p-launch-grp-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(245,130,22,0.5)] border border-amber-glow">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group_add</span>
+          <span>Launch Squad Group</span>
+        </button>
+      </main>
+    </div>
+
+    <!-- VIEW: AWARDS -->
+    <main id="view-awards" hidden class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section class="rounded-xl p-gutter-sm bg-gradient-to-b from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest border-2 border-vintage-gold/60">
+        <div class="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-dark-surface-dim">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1hro94StrLX3AQWfq4QMBer_oMs0WreJLVvjDkyip-55gD8jWELupfi1l3iXxf28AytfXM9bNFf-TFFatZwBHf2yU3jvRW7tsFUqWxMDTxGiSqr0HEr5m3lkyPigCzqvkAScrz2Uyr_K2wHBDUdPoX7cG2m-J8KMXVBF5x5t6Jw4Sjz2nojAmZc_mrCRDIWj44k5DVYIMjWBQByqe0cKG5KExSWjbokuY24iNMmLmyQL5Rgd4nP76ysEo4dU" alt="Squad Awards stage" class="w-full h-full object-cover">
+          <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/70 to-transparent"></div>
+          <div class="absolute top-gutter-md inset-x-gutter-md flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest/90 border border-vintage-gold/60 text-vintage-gold font-label text-label-sm">CEREMONY #14</span>
+            <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-sm bg-live-red text-on-live-red font-label text-label-md">LIVE</span>
+          </div>
+          <div class="absolute inset-x-gutter-md bottom-gutter-md">
+            <h1 class="font-display text-display-lg-mobile text-vintage-gold leading-none">SQUAD AWARDS</h1>
+            <p class="font-body text-body-sm text-dark-on-surface">Chai &amp; Chaos Season Finale · Voting closes at midnight</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="aw-cat-tabs" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-cat="procrastinator" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm">Biggest Procrastinator</button>
+        <button type="button" data-cat="dramatic" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Most Dramatic Friend</button>
+        <button type="button" data-cat="comedian" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Group Comedian</button>
+        <button type="button" data-cat="mainchar" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Main Character Energy</button>
+      </div>
+
+      <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 id="aw-cat-title" class="font-headline text-headline-md text-dark-on-surface">Biggest Procrastinator</h2>
+            <p id="aw-cat-quip" class="font-body text-body-sm text-dark-on-surface-variant">&#34;Left 14 unread messages and still said &#39;almost there.&#39;&#34;</p>
+          </div>
+          <span class="material-symbols-outlined text-[24px] text-vintage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-md bg-dark-surface-container-low border border-amber-glow/60 p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVCutZidz5_CZ97d-fryFaQml1OGAAF2-SN48ykx5o5DMBCPPcs3z0Cjp5HAgOeAblUbhPED8iskW2w_t598HQl_dfzXuNVWYBHIV_YweLZaXvOKohNy9cSS64Mjh6fcVLlZgjmmgVHoAukvmdlFZqKlzl5WL147QxGRW51Euda0qjFkbjWu3Ru79l_ioGmjGH3bWWtb0GNcE8N0O6VZbUgs6gLIEBDGNUPp6A3GF4TOiQzKtr" alt="Aryan Mehta" class="w-9 h-9 rounded-full object-cover border border-amber-glow shrink-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate">Aryan Mehta</p>
+              </div>
+              <button type="button" class="aw-vote-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Voted</button>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex-1 h-2 rounded-full bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-amber-glow" style="width: 54%;"></div></div>
+              <span class="font-label text-label-sm text-amber-glow tabular-nums">54%</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir Verma" class="w-9 h-9 rounded-full object-cover border border-dark-outline-variant shrink-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate">Kabir Verma</p>
+              </div>
+              <button type="button" class="aw-vote-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">Vote</button>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex-1 h-2 rounded-full bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-vintage-gold" style="width: 31%;"></div></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">31%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-dark-surface-container border border-vintage-gold/70 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">CEREMONY #13 WINNER</span>
+          <span class="material-symbols-outlined text-[24px] text-vintage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlpFjrn22dsu15j5VoKnr7c2zHIu7dezQ1Rnh6jMT4GOTr1f-2z3OoY8pIiZIMxSrtocsTFRuQTNXTLtjjqDoDbqsYUkh_MvXaJP9VeAFnJqa3-PtD7mqk6EsWulk9ngXJDZleyroo7ThAwRu-A1OqaCRVf8iS3OR1yjZsqBR43iiCtqPuZRq_vbU1V2w6vOfyOH6rPfrtV4ApYNXJsFbkI7soRG3BxpBx-RSftyu1-UE-A2Zx" alt="Zoya Khan" class="w-14 h-14 rounded-full object-cover border-2 border-vintage-gold shrink-0">
+          <div>
+            <h3 class="font-headline text-headline-md text-vintage-gold">Zoya Khan</h3>
+            <p class="font-title text-title-md text-dark-on-surface">Main Character Energy</p>
+          </div>
+        </div>
+        <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-sm w-full py-gutter-md px-gutter-xl rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          <span>Share Results</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- VIEW: SAVED -->
+    <main id="view-saved" hidden class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface">Saved Tape Vault</h1>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Your favorite AI broadcasts &amp; squad clips</p>
+        </div>
+        <span id="sv-count" class="font-label text-label-sm text-vintage-gold tabular-nums">3 TAPES</span>
+      </section>
+
+      <div id="sv-filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-filter="all" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm">All</button>
+        <button type="button" data-filter="news" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">News 24</button>
+        <button type="button" data-filter="comedy" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Comedy</button>
+        <button type="button" data-filter="trailers" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Trailers</button>
+        <button type="button" data-filter="group" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Group TV</button>
+      </div>
+
+      <section id="sv-list" class="flex flex-col gap-gutter-md">
+        <article data-category="news" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="relative h-28 w-full rounded-md overflow-hidden bg-dark-surface-dim border border-vintage-gold/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="News 24" class="w-full h-full object-cover">
+            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+            <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md">CH 01</span>
+          </div>
+          <h2 class="font-title text-title-md text-dark-on-surface">Aryan ne aaj teesri chai pi.</h2>
+          <footer class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-go="tv" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-amber-glow font-label text-label-md">Replay</button>
+            <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Share</button>
+          </footer>
+        </article>
+
+        <article data-category="comedy" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="relative h-28 w-full rounded-md overflow-hidden bg-dark-surface-dim border border-vintage-gold/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD0wmxDAAJz-dzE7JPl_Ohui9l5qVgQUJdUAQcCr_0IGjsRSUX-2g352qAbT8njGjfGi83PcGv1Ux2rIo6RFXcCu5nH7Yq32xHmKZbvOm5aWmfJ9bHvtYBRnlkZ1zxRGBybsLPX0lA3JEGXcqrcrN28mTEMh_gDyVGMTR-wtFGExamd19dYBeRO0evVTwXqITGfTfKSCY-O6HIvzgK10Ig04HLlICvX5w1XWbczjnq8v7wV99Zh8WTtOEup80" alt="Late Night Roast" class="w-full h-full object-cover">
+            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+            <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md">CH 02</span>
+          </div>
+          <h2 class="font-title text-title-md text-dark-on-surface">11 PM &#34;On My Way&#34; Investigation</h2>
+          <footer class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-go="tv" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-amber-glow font-label text-label-md">Replay</button>
+            <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Share</button>
+          </footer>
+        </article>
+
+        <article data-category="trailers" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="relative h-28 w-full rounded-md overflow-hidden bg-dark-surface-dim border border-vintage-gold/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQQERcB9VCaOs3XGVhHNzVNrqSfdamkH4D1s7HBEwjl9AaLw-2NqI0bo6s8zt7uor7E_Hq-UkL2ycir-7ZgD0iA9mMwx9fB-AEya2GinaUvy-hXioDxUS8aO_Cf4pxsJQIJHqf8Jc3xw3xjIaq4Iyi0G-bMONKkyIPE5UP7elYDp8Ew4LorqyepeBh43ouGQYCQjYCdHLT18vMI7d6rgphwzUILXcvfYwg_BFEPwuMElsZBkDTFbSigO7D2Vk" alt="Movie Trailers" class="w-full h-full object-cover">
+            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+            <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md">CH 05</span>
+          </div>
+          <h2 class="font-title text-title-md text-dark-on-surface">The Late Assignment (Official Trailer)</h2>
+          <footer class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-go="tv" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary border border-amber-glow font-label text-label-md">Replay</button>
+            <button type="button" data-go="squad-chat" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Share</button>
+          </footer>
+        </article>
+      </section>
+
+      <section id="sv-empty" hidden class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[32px] text-vintage-gold" aria-hidden="true">tv_off</span>
+        <h2 class="font-headline text-headline-md text-dark-on-surface">No static here yet</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant">Save a Group TV moment while watching with your squad to keep it here.</p>
+        <button type="button" data-go="tv" class="px-gutter-xl py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">Switch on TV</button>
+      </section>
+    </main>
+
+    <!-- VIEW: PROFILE -->
+    <main id="view-profile" hidden class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+      <section class="rounded-lg bg-dark-surface-container border border-vintage-gold/45 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVCutZidz5_CZ97d-fryFaQml1OGAAF2-SN48ykx5o5DMBCPPcs3z0Cjp5HAgOeAblUbhPED8iskW2w_t598HQl_dfzXuNVWYBHIV_YweLZaXvOKohNy9cSS64Mjh6fcVLlZgjmmgVHoAukvmdlFZqKlzl5WL147QxGRW51Euda0qjFkbjWu3Ru79l_ioGmjGH3bWWtb0GNcE8N0O6VZbUgs6gLIEBDGNUPp6A3GF4TOiQzKtr" alt="Aryan Mehta" class="w-16 h-16 rounded-full object-cover border-2 border-amber-glow shrink-0">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-dark-on-surface truncate">Aryan Mehta</h1>
+            <p class="font-label text-label-sm text-amber-glow">@aryan_crt · Mumbai, IN</p>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-dark-on-surface">Running on masala chai, late-night trailers, and questionable group chat decisions.</p>
+        <button type="button" data-go="onb-2" class="w-full py-gutter-sm px-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Edit Profile</button>
+      </section>
+
+      <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex -space-x-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya" class="w-9 h-9 rounded-full object-cover border-2 border-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir" class="w-9 h-9 rounded-full object-cover border-2 border-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlpFjrn22dsu15j5VoKnr7c2zHIu7dezQ1Rnh6jMT4GOTr1f-2z3OoY8pIiZIMxSrtocsTFRuQTNXTLtjjqDoDbqsYUkh_MvXaJP9VeAFnJqa3-PtD7mqk6EsWulk9ngXJDZleyroo7ThAwRu-A1OqaCRVf8iS3OR1yjZsqBR43iiCtqPuZRq_vbU1V2w6vOfyOH6rPfrtV4ApYNXJsFbkI7soRG3BxpBx-RSftyu1-UE-A2Zx" alt="Zoya" class="w-9 h-9 rounded-full object-cover border-2 border-dark-surface-container">
+          </div>
+          <div>
+            <h2 class="font-title text-title-md text-dark-on-surface">12 Friends</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Priya, Kabir, Zoya &amp; 9 more</p>
+          </div>
+        </div>
+        <button type="button" data-go="squad" class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">View</button>
+      </section>
+
+      <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant/60">
+        <div class="flex items-center justify-between p-gutter-md">
+          <div>
+            <p class="font-title text-title-md text-dark-on-surface">Live Broadcast Alerts</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Ping when a new show stars you</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="proto-switch w-11 h-6 rounded-full bg-dark-primary p-0.5 flex items-center justify-end"><span class="w-5 h-5 rounded-full bg-dark-on-primary"></span></button>
+        </div>
+        <div class="flex items-center justify-between p-gutter-md">
+          <div>
+            <p class="font-title text-title-md text-dark-on-surface">Squad-Only Broadcasts</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Only friends can share your clips</p>
+          </div>
+          <button type="button" role="switch" aria-checked="false" class="proto-switch w-11 h-6 rounded-full bg-dark-surface-container-highest p-0.5 flex items-center justify-start border border-dark-outline-variant"><span class="w-5 h-5 rounded-full bg-dark-on-surface-variant"></span></button>
+        </div>
+      </section>
+
+      <button type="button" data-go="onb-1" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded-md bg-dark-surface-container border border-dark-error/50 text-dark-error font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Replay Onboarding / Sign Out</span>
+      </button>
+    </main>
+
+    <!-- VIEW: ONBOARDING 1 (Welcome) -->
+    <main id="view-onb-1" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-1.5 flex-1">
+          <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+        </div>
+        <span class="font-label text-label-sm text-vintage-gold">01 / 05</span>
+      </div>
+      <div class="flex flex-col items-center text-center gap-gutter-lg py-gutter-xl">
+        <h1 class="font-display text-display-lg-mobile italic text-dark-on-surface">DEAD CHANNEL</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant max-w-xs">Your life, broadcast on 1980s cable. Switch channels, watch AI shows starring your squad, and host chaotic award nights.</p>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="DEAD CHANNEL preview" class="w-full aspect-[4/3] rounded-lg object-cover border-2 border-vintage-gold/50">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <button type="button" data-go="onb-2" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">Tune In</button>
+        <button type="button" data-go="login" class="w-full py-gutter-xs font-label text-label-sm text-amber-glow">Already have an account? Log in</button>
+        <button type="button" data-go="tv" class="w-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">Skip to TV</button>
+      </div>
+    </main>
+
+    <!-- VIEW: ONBOARDING 2 (Profile Setup / Signup) -->
+    <main id="view-onb-2" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-go="onb-1" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+        <div class="flex items-center gap-1.5 flex-1">
+          <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+        </div>
+        <span class="font-label text-label-sm text-vintage-gold">02 / 05</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm py-gutter-lg">
+        <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface">Who&#39;s starring tonight?</h1>
+        <input id="name" type="text" value="Aryan Mehta" aria-label="Your Name" placeholder="e.g. Aryan Mehta" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <input id="username" type="text" value="@aryan_crt" aria-label="Username" placeholder="@username" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <input id="city" type="text" value="Mumbai" aria-label="City" placeholder="e.g. Mumbai" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <input id="email" type="email" aria-label="Email" placeholder="you@deadchannel.tv" autocomplete="email" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <input id="password" type="password" aria-label="Password" placeholder="Create a password" autocomplete="new-password" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <button type="button" onclick="handleSignup()" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">Continue</button>
+        <button type="button" data-go="login" class="w-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">Already have an account? Log in</button>
+      </div>
+    </main>
+
+    <!-- VIEW: LOGIN -->
+    <main id="view-login" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-go="onb-1" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+        <span class="font-display text-headline-lg-mobile italic tracking-tight text-dark-on-surface">DEAD CHANNEL</span>
+        <span class="font-label text-label-sm text-vintage-gold">SIGN IN</span>
+      </div>
+      <div class="flex flex-col gap-gutter-md py-gutter-xl">
+        <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface">Welcome back to the dial</h1>
+        <input id="login-email" type="email" aria-label="Email" placeholder="you@deadchannel.tv" autocomplete="email" class="w-full px-gutter-md py-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <input id="login-password" type="password" aria-label="Password" placeholder="Enter your password" autocomplete="current-password" class="w-full px-gutter-md py-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <button type="button" onclick="handleLogin()" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">Log In</button>
+        <button type="button" data-go="onb-2" class="w-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">New here? Create an account</button>
+      </div>
+    </main>
+
+    <!-- VIEW: ONBOARDING 3 (Interests) -->
+    <main id="view-onb-3" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-go="onb-2" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+        <div class="flex items-center gap-1.5 flex-1">
+          <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+        </div>
+        <span class="font-label text-label-sm text-vintage-gold">03 / 05</span>
+      </div>
+      <div class="flex flex-col gap-gutter-md py-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface">Pick your cable lineup</h1>
+          <span id="proto-interest-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-neon-green border border-neon-green/40 font-label text-label-sm tabular-nums">3 / 3+ READY</span>
+        </div>
+        <p class="font-body text-body-sm text-dark-on-surface-variant">Choose at least 3 channels to tune your personal CRT dial.</p>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" aria-pressed="true" class="proto-interest p-gutter-md rounded-lg bg-dark-primary/15 border border-amber-glow text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-amber-glow" aria-hidden="true">newspaper</span><span class="p-chip-check material-symbols-outlined text-[18px] text-amber-glow" aria-hidden="true">check_circle</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">News 24</span>
+          </button>
+          <button type="button" aria-pressed="true" class="proto-interest p-gutter-md rounded-lg bg-dark-primary/15 border border-amber-glow text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-amber-glow" aria-hidden="true">mic</span><span class="p-chip-check material-symbols-outlined text-[18px] text-amber-glow" aria-hidden="true">check_circle</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">Late Night Roast</span>
+          </button>
+          <button type="button" aria-pressed="true" class="proto-interest p-gutter-md rounded-lg bg-dark-primary/15 border border-amber-glow text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-amber-glow" aria-hidden="true">movie</span><span class="p-chip-check material-symbols-outlined text-[18px] text-amber-glow" aria-hidden="true">check_circle</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">Movie Trailers</span>
+          </button>
+          <button type="button" aria-pressed="false" class="proto-interest p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">restaurant</span><span class="p-chip-check material-symbols-outlined text-[18px] text-dark-outline-variant" aria-hidden="true">radio_button_unchecked</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">Midnight Kitchen</span>
+          </button>
+          <button type="button" aria-pressed="false" class="proto-interest p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">emoji_events</span><span class="p-chip-check material-symbols-outlined text-[18px] text-dark-outline-variant" aria-hidden="true">radio_button_unchecked</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">Squad Awards</span>
+          </button>
+          <button type="button" aria-pressed="false" class="proto-interest p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between w-full"><span class="p-chip-icon material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">auto_awesome</span><span class="p-chip-check material-symbols-outlined text-[18px] text-dark-outline-variant" aria-hidden="true">radio_button_unchecked</span></div>
+            <span class="font-title text-title-md text-dark-on-surface">Sci-Fi Static</span>
+          </button>
+        </div>
+      </div>
+      <button id="proto-onb3-continue" type="button" data-go="onb-4" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow transition-all">Continue (3 selected)</button>
+    </main>
+
+    <!-- VIEW: ONBOARDING 4 (Add Friends) -->
+    <main id="view-onb-4" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-go="onb-3" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+        <div class="flex items-center gap-1.5 flex-1">
+          <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+        </div>
+        <span class="font-label text-label-sm text-vintage-gold">04 / 05</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm py-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface">Assemble your Squad</h1>
+          <span id="proto-friends-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-neon-green border border-neon-green/40 font-label text-label-sm tabular-nums">1 ADDED</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="proto-friend-search" type="search" placeholder="Search name or @handle..." aria-label="Search friends" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-sm focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+          <button id="proto-add-all-btn" type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-high border border-vintage-gold/50 text-vintage-gold font-label text-label-sm">Add All</button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div data-p-friend="priya sharma @priya_vhs" class="proto-friend-row flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya" class="w-10 h-10 rounded-full object-cover"><div><p class="font-title text-title-md text-dark-on-surface">Priya Sharma</p><p class="font-label text-label-sm text-dark-on-surface-variant">@priya_vhs</p></div></div>
+            <button type="button" aria-pressed="true" class="proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm">Added</button>
+          </div>
+          <div data-p-friend="kabir verma @kabir_live" class="proto-friend-row flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir" class="w-10 h-10 rounded-full object-cover"><div><p class="font-title text-title-md text-dark-on-surface">Kabir Verma</p><p class="font-label text-label-sm text-dark-on-surface-variant">@kabir_live</p></div></div>
+            <button type="button" aria-pressed="false" class="proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+          </div>
+          <div data-p-friend="zoya khan @zoya_crt" class="proto-friend-row flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAlpFjrn22dsu15j5VoKnr7c2zHIu7dezQ1Rnh6jMT4GOTr1f-2z3OoY8pIiZIMxSrtocsTFRuQTNXTLtjjqDoDbqsYUkh_MvXaJP9VeAFnJqa3-PtD7mqk6EsWulk9ngXJDZleyroo7ThAwRu-A1OqaCRVf8iS3OR1yjZsqBR43iiCtqPuZRq_vbU1V2w6vOfyOH6rPfrtV4ApYNXJsFbkI7soRG3BxpBx-RSftyu1-UE-A2Zx" alt="Zoya" class="w-10 h-10 rounded-full object-cover"><div><p class="font-title text-title-md text-dark-on-surface">Zoya Khan</p><p class="font-label text-label-sm text-dark-on-surface-variant">@zoya_crt</p></div></div>
+            <button type="button" aria-pressed="false" class="proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+          </div>
+          <div data-p-friend="rohan kapoor @rohan_tape" class="proto-friend-row flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm"><div class="w-10 h-10 rounded-full bg-dark-primary/20 border border-amber-glow/50 flex items-center justify-center font-headline text-title-md text-amber-glow">RK</div><div><p class="font-title text-title-md text-dark-on-surface">Rohan Kapoor</p><p class="font-label text-label-sm text-dark-on-surface-variant">@rohan_tape</p></div></div>
+            <button type="button" aria-pressed="false" class="proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+          </div>
+          <div data-p-friend="meera nair @meera_static" class="proto-friend-row flex items-center justify-between p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm"><div class="w-10 h-10 rounded-full bg-dark-tertiary-container border border-neon-green/40 flex items-center justify-center font-headline text-title-md text-neon-green">MN</div><div><p class="font-title text-title-md text-dark-on-surface">Meera Nair</p><p class="font-label text-label-sm text-dark-on-surface-variant">@meera_static</p></div></div>
+            <button type="button" aria-pressed="false" class="proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">Add</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="proto-copy-invite" type="button" class="p-gutter-sm rounded-lg bg-dark-surface-container border border-vintage-gold/45 text-left flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-amber-glow" aria-hidden="true">link</span>
+            <span id="proto-copy-invite-txt" class="font-label text-label-sm text-dark-on-surface truncate">Invite Link</span>
+          </button>
+          <button id="proto-sync-contacts" type="button" aria-pressed="false" class="p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-vintage-gold" aria-hidden="true">contacts</span>
+            <span id="proto-sync-txt" class="font-label text-label-sm text-dark-on-surface truncate">Sync Contacts</span>
+          </button>
+        </div>
+      </div>
+      <button id="proto-onb4-continue" type="button" data-go="onb-5" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow">Continue with 1 Friend</button>
+    </main>
+
+    <!-- VIEW: ONBOARDING 5 (Start Watching) -->
+    <main id="view-onb-5" hidden class="flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-go="onb-4" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+        <div class="flex items-center gap-1.5 flex-1">
+          <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span><span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        </div>
+        <span class="font-label text-label-sm text-neon-green">05 / 05</span>
+      </div>
+      <div class="flex flex-col items-center text-center gap-gutter-lg py-gutter-xl">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVCutZidz5_CZ97d-fryFaQml1OGAAF2-SN48ykx5o5DMBCPPcs3z0Cjp5HAgOeAblUbhPED8iskW2w_t598HQl_dfzXuNVWYBHIV_YweLZaXvOKohNy9cSS64Mjh6fcVLlZgjmmgVHoAukvmdlFZqKlzl5WL147QxGRW51Euda0qjFkbjWu3Ru79l_ioGmjGH3bWWtb0GNcE8N0O6VZbUgs6gLIEBDGNUPp6A3GF4TOiQzKtr" alt="Aryan Mehta" class="w-24 h-24 rounded-full object-cover border-2 border-amber-glow shadow-[0_0_32px_rgba(245,130,22,0.45)]">
+        <span class="font-label text-label-md text-neon-green">SIGNAL LOCKED · CH 01 READY</span>
+        <h1 class="font-display text-display-lg-mobile text-dark-on-surface">You&#39;re on the air, Aryan.</h1>
+      </div>
+      <button type="button" data-go="tv" class="w-full py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg border border-amber-glow shadow-[0_0_28px_rgba(245,130,22,0.55)]">Start Watching</button>
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation -->
+    <nav id="app-nav" aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <button type="button" data-go="tv" data-nav="tv" class="w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-primary bg-dark-primary/10 shadow-[inset_0_0_12px_rgba(245,130,22,0.18)]">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tv</span>
+            <span class="font-label text-label-sm">TV</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-go="squad" data-nav="squad" class="w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm">Squad</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-go="awards" data-nav="awards" class="w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-sm">Awards</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-go="saved" data-nav="saved" class="w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm">Saved</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-go="profile" data-nav="profile" class="w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="ca69c9350ac4a97c===../../images/crt_news_anchor.jpg|||e3941d4b085dd5b0===../../images/crt_sitcom_channel.jpg|||322704c4ab597482===../../images/crt_cooking_channel.jpg|||64699be77bbfbff1===../../images/group_tv_card.jpg|||726cd9569847c489===../../images/group_chai_club.jpg">
+    (function () {
+      var views = ['tv', 'create', 'squad', 'squad-chat', 'create-group', 'awards', 'saved', 'profile', 'login', 'onb-1', 'onb-2', 'onb-3', 'onb-4', 'onb-5'];
+      var header = document.getElementById('app-header');
+      var nav = document.getElementById('app-nav');
+      var navBtns = document.querySelectorAll('#app-nav button[data-nav]');
+
+      function goTo(target) {
+        views.forEach(function (v) {
+          var el = document.getElementById('view-' + v);
+          if (el) {
+            if (v === target) el.removeAttribute('hidden');
+            else el.setAttribute('hidden', '');
+          }
+        });
+        var isOnb = target.indexOf('onb-') === 0 || target === 'login';
+        var isSubSquad = target === 'squad-chat' || target === 'create-group';
+        if (isOnb || isSubSquad) header.setAttribute('hidden', '');
+        else header.removeAttribute('hidden');
+
+        if (isOnb) nav.setAttribute('hidden', '');
+        else nav.removeAttribute('hidden');
+
+        var activeTab = isSubSquad ? 'squad' : (target === 'create' ? 'tv' : target);
+        navBtns.forEach(function (btn) {
+          var tab = btn.getAttribute('data-nav');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (tab === activeTab) {
+            btn.className = 'w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-primary bg-dark-primary/10 shadow-[inset_0_0_12px_rgba(245,130,22,0.18)]';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            btn.className = 'w-full flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll('[data-go]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          goTo(el.getAttribute('data-go'));
+        });
+      });
+
+      // TV channel switcher
+      var channels = [
+        { num: 'CH 01', title: 'News 24', desc: 'Breaking news about your life!', tag: 'BREAKING NEWS', headline: 'Aryan ne aaj teesri chai pi.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs' },
+        { num: 'CH 02', title: 'Late Night Roast', desc: 'Your weekend texts, live on stage.', tag: 'MONOLOGUE', headline: 'Squad agrees: 11 PM "on my way" means midnight.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBD0wmxDAAJz-dzE7JPl_Ohui9l5qVgQUJdUAQcCr_0IGjsRSUX-2g352qAbT8njGjfGi83PcGv1Ux2rIo6RFXcCu5nH7Yq32xHmKZbvOm5aWmfJ9bHvtYBRnlkZ1zxRGBybsLPX0lA3JEGXcqrcrN28mTEMh_gDyVGMTR-wtFGExamd19dYBeRO0evVTwXqITGfTfKSCY-O6HIvzgK10Ig04HLlICvX5w1XWbczjnq8v7wV99Zh8WTtOEup80' },
+        { num: 'CH 03', title: 'Chai Chronicles', desc: '24/7 kitchen drama and snacks.', tag: 'COOKING SPECIAL', headline: 'Chef Aryan attempts midnight Maggi without burning the pan.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTrJKUzJSX7P3oYDSgSFljtXxWanIPJ5A5Wlp0G7gg0ss95JBUxHP5IPE_zpsZx4I1yW4SXbKbVe2ovDN-wWOEQze-KtST4nyS9RipxCqjDXbAZ7UQqUFw1eLFrJNmMOFeqoHemr2zemR83FF4a-3QmdPag6z6qV1jdMlb7w8Y0EhAg2mxf4J4tzvbRx7m04-2KWc3WNVWM3f2rh0-g3P7cl46Mm7ojAij_m8Qle20Nbq9tnpfSstsGgi8ldAz' }
+      ];
+      var idx = 0;
+      var staticEl = document.getElementById('crt-static-overlay');
+      function switchCh(next) {
+        idx = (next + channels.length) % channels.length;
+        var ch = channels[idx];
+        staticEl.classList.remove('opacity-0'); staticEl.classList.add('opacity-100');
+        setTimeout(function () {
+          document.getElementById('crt-broadcast-img').src = ch.img;
+          document.getElementById('crt-tag').textContent = ch.tag;
+          document.getElementById('crt-headline').textContent = ch.headline;
+          document.getElementById('channel-badge').querySelector('span').textContent = ch.num;
+          document.getElementById('channel-title').textContent = ch.title;
+          document.getElementById('channel-desc').textContent = ch.desc;
+          staticEl.classList.remove('opacity-100'); staticEl.classList.add('opacity-0');
+        }, 160);
+      }
+      document.getElementById('next-channel-btn').addEventListener('click', function () { switchCh(idx + 1); });
+      document.getElementById('prev-channel-btn').addEventListener('click', function () { switchCh(idx - 1); });
+      document.getElementById('surf-channel-btn').addEventListener('click', function () { switchCh(idx + 1); });
+      document.querySelectorAll('.guide-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          var targetIdx = parseInt(row.getAttribute('data-ch-idx'), 10);
+          if (!isNaN(targetIdx)) switchCh(targetIdx);
+        });
+      });
+
+      var muteBtn = document.getElementById('mute-btn');
+      var muteIcon = document.getElementById('mute-icon');
+      var muted = false;
+      muteBtn.addEventListener('click', function () {
+        muted = !muted;
+        muteIcon.textContent = muted ? 'volume_off' : 'volume_up';
+      });
+
+      // Squad tabs, join drawer, filters, messages, & create group
+      var sqG = document.getElementById('sq-tab-groups');
+      var sqM = document.getElementById('sq-tab-messages');
+      var sqPG = document.getElementById('sq-panel-groups');
+      var sqPM = document.getElementById('sq-panel-messages');
+      sqG.addEventListener('click', function () {
+        sqG.className = 'py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md';
+        sqM.className = 'py-gutter-sm px-gutter-md rounded-sm text-dark-on-surface-variant font-label text-label-md';
+        sqPG.removeAttribute('hidden'); sqPM.setAttribute('hidden', '');
+      });
+      sqM.addEventListener('click', function () {
+        sqM.className = 'py-gutter-sm px-gutter-md rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md';
+        sqG.className = 'py-gutter-sm px-gutter-md rounded-sm text-dark-on-surface-variant font-label text-label-md';
+        sqPM.removeAttribute('hidden'); sqPG.setAttribute('hidden', '');
+      });
+
+      var pJoinDrawer = document.getElementById('p-join-drawer');
+      var pJoinInput = document.getElementById('p-join-input');
+      var sqGroupsList = document.getElementById('sq-groups-list');
+      function updateProtoGroupCounts() {
+        var all = document.querySelectorAll('#sq-groups-list .p-group-card').length;
+        var live = document.querySelectorAll('#sq-groups-list .p-group-card[data-live="true"]').length;
+        sqG.textContent = 'Groups (' + all + ')';
+        var fa = document.querySelector('[data-p-grp-filter="all"]');
+        var fl = document.querySelector('[data-p-grp-filter="live"]');
+        if (fa) fa.textContent = 'All (' + all + ')';
+        if (fl) fl.textContent = 'Live Now (' + live + ')';
+      }
+      function prependProtoGroup(name, imgSrc, membersCount, badgeTxt) {
+        var art = document.createElement('article');
+        art.setAttribute('data-live', 'true');
+        art.className = 'p-group-card rounded-lg bg-dark-surface-container border border-neon-green/50 p-gutter-md flex flex-col gap-gutter-sm';
+        art.innerHTML =
+          '<div class="flex items-center gap-gutter-md">' +
+            '<img src="' + imgSrc + '" alt="' + name + '" class="w-12 h-12 rounded-md object-cover border border-neon-green/60 shrink-0" />' +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<h2 class="font-title text-title-md text-dark-on-surface truncate">' + name + '</h2>' +
+                '<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm shrink-0">' + badgeTxt + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">' + membersCount + ' members · Just now</p>' +
+            '</div>' +
+          '</div>' +
+          '<footer class="grid grid-cols-2 gap-gutter-sm">' +
+            '<button type="button" class="p-dyn-chat inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span><span>Group Chat</span></button>' +
+            '<button type="button" class="p-dyn-tv inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span><span>Start Group TV</span></button>' +
+          '</footer>';
+        art.querySelector('.p-dyn-chat').addEventListener('click', function () { goTo('squad-chat'); });
+        art.querySelector('.p-dyn-tv').addEventListener('click', function () { goTo('tv'); });
+        sqGroupsList.insertBefore(art, sqGroupsList.firstChild);
+        updateProtoGroupCounts();
+      }
+      document.getElementById('p-toggle-join-btn').addEventListener('click', function () {
+        if (pJoinDrawer.hasAttribute('hidden')) pJoinDrawer.removeAttribute('hidden');
+        else pJoinDrawer.setAttribute('hidden', '');
+      });
+      document.querySelectorAll('.p-code-chip').forEach(function (c) {
+        c.addEventListener('click', function () { pJoinInput.value = c.getAttribute('data-p-code'); });
+      });
+      document.getElementById('p-join-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = (pJoinInput.value || 'RETRO-99').trim().toUpperCase();
+        prependProtoGroup('Squad ' + code, 'https://lh3.googleusercontent.com/aida/ALJJyrDVJBY-CQMynMScQZVCE6ASXmyjqZMlV76Ip7OqwuCNM9RIeXgbmpIXMwQLsGa70ra11sJAc7mDEJvq7rxxKr44smQLqC2Gb9YJjfuh4RZ_uWEbsSN0k6X3Bz0kJ63LvpTtTSGMf3j9wq8hulR6py8bky93DuqIRdoA5VxHIGoBmBz5Iq46NjkbyET4TMw48k_u7A72_xkSOajbwhXajxgSN9jDGCxMMKiRu7JbLfD4SWdVqUG2xzao', 6, 'JOINED');
+        pJoinInput.value = '';
+        pJoinDrawer.setAttribute('hidden', '');
+      });
+      document.querySelectorAll('.p-grp-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.p-grp-filter').forEach(function (b) {
+            b.className = 'p-grp-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          });
+          btn.className = 'p-grp-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow';
+          var f = btn.getAttribute('data-p-grp-filter');
+          document.querySelectorAll('#sq-groups-list .p-group-card').forEach(function (card) {
+            if (f === 'all' || card.getAttribute('data-live') === 'true') card.removeAttribute('hidden');
+            else card.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      var pMsgFilter = 'all';
+      var sqSearch = document.getElementById('sq-search');
+      function filterProtoMessages() {
+        var q = sqSearch.value.trim().toLowerCase();
+        document.querySelectorAll('#sq-chat-list li').forEach(function (li) {
+          var hay = li.getAttribute('data-chat-name') || '';
+          var hasUnread = !!li.querySelector('.rounded-full.bg-dark-primary');
+          var ok = (!q || hay.indexOf(q) !== -1) && (pMsgFilter === 'all' || hasUnread);
+          if (ok) li.removeAttribute('hidden');
+          else li.setAttribute('hidden', '');
+        });
+      }
+      sqSearch.addEventListener('input', filterProtoMessages);
+      document.querySelectorAll('.p-msg-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.p-msg-filter').forEach(function (b) {
+            b.className = 'p-msg-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          });
+          btn.className = 'p-msg-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow';
+          pMsgFilter = btn.getAttribute('data-p-msg-filter');
+          filterProtoMessages();
+        });
+      });
+      document.getElementById('p-mark-read-btn').addEventListener('click', function () {
+        document.querySelectorAll('#sq-chat-list li .rounded-full.bg-dark-primary').forEach(function (b) { b.remove(); });
+        sqM.textContent = 'Messages (0)';
+        filterProtoMessages();
+      });
+
+      // Create Group view interactions
+      var selectedCover = 'https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A';
+      document.querySelectorAll('.p-cover-opt').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.p-cover-opt').forEach(function (c) {
+            c.className = 'p-cover-opt p-gutter-xs rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col items-center gap-gutter-xs';
+          });
+          card.className = 'p-cover-opt p-gutter-xs rounded-lg bg-dark-primary/15 border border-amber-glow flex flex-col items-center gap-gutter-xs';
+          selectedCover = card.getAttribute('data-cover') || selectedCover;
+        });
+      });
+      document.querySelectorAll('.p-grp-mem').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!on));
+          if (!on) {
+            btn.textContent = 'Added';
+            btn.className = 'p-grp-mem px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm';
+          } else {
+            btn.textContent = 'Add';
+            btn.className = 'p-grp-mem px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm';
+          }
+        });
+      });
+      document.getElementById('p-launch-grp-btn').addEventListener('click', function () {
+        var nameInp = document.getElementById('p-grp-name');
+        var gName = (nameInp.value || 'Late Night Chai Crew').trim();
+        var memCount = 1;
+        document.querySelectorAll('.p-grp-mem').forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') memCount++;
+        });
+        prependProtoGroup(gName, selectedCover, memCount, 'NEW');
+        nameInp.value = '';
+        goTo('squad');
+      });
+
+      // Chat send
+      document.getElementById('proto-chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('proto-chat-input');
+        var txt = inp.value.trim();
+        if (!txt) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-end gap-gutter-xs self-end max-w-[82%]';
+        var b = document.createElement('div');
+        b.className = 'rounded-lg rounded-br-sm bg-dark-primary-container border border-amber-glow/50 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-primary-container';
+        b.textContent = txt;
+        wrap.appendChild(b);
+        document.getElementById('proto-chat-stream').appendChild(wrap);
+        inp.value = '';
+      });
+
+      // Awards category tabs & voting
+      var awCats = {
+        procrastinator: ['Biggest Procrastinator', '"Left 14 unread messages and still said \'almost there.\'"'],
+        dramatic: ['Most Dramatic Friend', '"Turned a 10-minute rain delay into a three-act tragedy."'],
+        comedian: ['Group Comedian', '"Carries the entire squad chat with 2 AM voice notes."'],
+        mainchar: ['Main Character Energy', '"Walks into the cafe like a 90s sitcom theme song is playing."']
+      };
+      document.querySelectorAll('#aw-cat-tabs button').forEach(function (t) {
+        t.addEventListener('click', function () {
+          document.querySelectorAll('#aw-cat-tabs button').forEach(function (b) {
+            b.className = 'shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          });
+          t.className = 'shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm';
+          var d = awCats[t.getAttribute('data-cat')];
+          if (d) {
+            document.getElementById('aw-cat-title').textContent = d[0];
+            document.getElementById('aw-cat-quip').textContent = d[1];
+          }
+        });
+      });
+      document.querySelectorAll('.aw-vote-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.aw-vote-btn').forEach(function (b) {
+            b.textContent = 'Vote';
+            b.className = 'aw-vote-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-sm';
+          });
+          btn.textContent = 'Voted';
+          btn.className = 'aw-vote-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm';
+        });
+      });
+
+      // Saved filters
+      document.querySelectorAll('#sv-filters button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#sv-filters button').forEach(function (b) {
+            b.className = 'shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          });
+          btn.className = 'shrink-0 px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm';
+          var f = btn.getAttribute('data-filter');
+          var count = 0;
+          document.querySelectorAll('#sv-list article').forEach(function (card) {
+            if (f === 'all' || card.getAttribute('data-category') === f) {
+              card.removeAttribute('hidden'); count++;
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+          document.getElementById('sv-count').textContent = count + (count === 1 ? ' TAPE' : ' TAPES');
+          if (count === 0) document.getElementById('sv-empty').removeAttribute('hidden');
+          else document.getElementById('sv-empty').setAttribute('hidden', '');
+        });
+      });
+
+      // Profile toggles
+      document.querySelectorAll('.proto-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var on = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', String(!on));
+          var knob = sw.querySelector('span');
+          if (!on) {
+            sw.className = 'proto-switch w-11 h-6 rounded-full bg-dark-primary p-0.5 flex items-center justify-end';
+            knob.className = 'w-5 h-5 rounded-full bg-dark-on-primary';
+          } else {
+            sw.className = 'proto-switch w-11 h-6 rounded-full bg-dark-surface-container-highest p-0.5 flex items-center justify-start border border-dark-outline-variant';
+            knob.className = 'w-5 h-5 rounded-full bg-dark-on-surface-variant';
+          }
+        });
+      });
+
+      // Create Your Broadcast genre & vibe selection
+      document.querySelectorAll('.proto-genre').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.proto-genre').forEach(function (c) {
+            c.classList.remove('bg-dark-primary/15', 'border-amber-glow');
+            c.classList.add('bg-dark-surface-container', 'border-dark-outline-variant');
+            var ic = c.querySelector('.material-symbols-outlined');
+            if (ic) {
+              ic.classList.remove('text-amber-glow');
+              ic.classList.add('text-dark-on-surface-variant');
+            }
+          });
+          card.classList.remove('bg-dark-surface-container', 'border-dark-outline-variant', 'border-vintage-gold/45');
+          card.classList.add('bg-dark-primary/15', 'border-amber-glow');
+          var icon = card.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.classList.remove('text-dark-on-surface-variant', 'text-vintage-gold');
+            icon.classList.add('text-amber-glow');
+          }
+        });
+      });
+
+      document.querySelectorAll('.proto-vibe').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.proto-vibe').forEach(function (b) {
+            b.className = 'proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          });
+          chip.className = 'proto-vibe px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm border border-amber-glow';
+        });
+      });
+
+      var pGenBtn = document.getElementById('proto-generate-btn');
+      if (pGenBtn) {
+        pGenBtn.addEventListener('click', function () {
+          var activeGenre = document.querySelector('.proto-genre.border-amber-glow');
+          var genreName = activeGenre ? activeGenre.textContent.trim().toUpperCase() : 'CUSTOM SHOW';
+          var activeVibe = document.querySelector('.proto-vibe.bg-dark-primary');
+          var vibeName = activeVibe ? activeVibe.textContent.trim() : 'Funny';
+          var storyTxt = (document.getElementById('proto-story').value || 'Aryan turned an ordinary Tuesday into primetime television.').trim();
+          document.getElementById('crt-tag').textContent = genreName + ' · ' + vibeName.toUpperCase();
+          document.getElementById('crt-headline').textContent = storyTxt;
+          document.getElementById('channel-title').textContent = 'Your Custom Broadcast';
+          document.getElementById('channel-desc').textContent = vibeName + ' · Just generated for you';
+          goTo('tv');
+        });
+      }
+
+      document.querySelectorAll('#view-awards button').forEach(function (b) {
+        if (b.textContent.indexOf('Share Results') !== -1) {
+          b.addEventListener('click', function () {
+            b.textContent = 'Results Copied!';
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-amber-glow');
+            b.classList.add('bg-dark-tertiary-container', 'text-dark-on-tertiary-container', 'border-neon-green/60');
+          });
+        }
+      });
+
+      document.querySelectorAll('#sv-list article button').forEach(function (b) {
+        if (b.textContent.trim() === 'Share') {
+          b.addEventListener('click', function () {
+            b.textContent = 'Copied!';
+            b.classList.add('border-neon-green/60', 'text-neon-green');
+          });
+        }
+      });
+
+      // Onboarding 3: interactive interests
+      var pChips = document.querySelectorAll('.proto-interest');
+      var pIntBadge = document.getElementById('proto-interest-badge');
+      var pOnb3Btn = document.getElementById('proto-onb3-continue');
+      function updateProtoInterests() {
+        var count = 0;
+        pChips.forEach(function (c) {
+          if (c.getAttribute('aria-pressed') === 'true') count++;
+        });
+        if (count >= 3) {
+          pIntBadge.textContent = count + ' / 3+ READY';
+          pIntBadge.className = 'shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-neon-green border border-neon-green/40 font-label text-label-sm tabular-nums';
+          pOnb3Btn.disabled = false;
+          pOnb3Btn.classList.remove('opacity-50');
+          pOnb3Btn.textContent = 'Continue (' + count + ' selected)';
+        } else {
+          var need = 3 - count;
+          pIntBadge.textContent = count + ' / 3 MIN';
+          pIntBadge.className = 'shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-amber-glow border border-amber-glow/40 font-label text-label-sm tabular-nums';
+          pOnb3Btn.disabled = true;
+          pOnb3Btn.classList.add('opacity-50');
+          pOnb3Btn.textContent = 'Pick ' + need + ' more channel' + (need === 1 ? '' : 's');
+        }
+      }
+      pChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!active));
+          var icon = chip.querySelector('.p-chip-icon');
+          var check = chip.querySelector('.p-chip-check');
+          if (!active) {
+            chip.className = 'proto-interest p-gutter-md rounded-lg bg-dark-primary/15 border border-amber-glow text-left flex flex-col gap-gutter-xs';
+            icon.className = 'p-chip-icon material-symbols-outlined text-[20px] text-amber-glow';
+            check.className = 'p-chip-check material-symbols-outlined text-[18px] text-amber-glow';
+            check.textContent = 'check_circle';
+          } else {
+            chip.className = 'proto-interest p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-left flex flex-col gap-gutter-xs';
+            icon.className = 'p-chip-icon material-symbols-outlined text-[20px] text-dark-on-surface-variant';
+            check.className = 'p-chip-check material-symbols-outlined text-[18px] text-dark-outline-variant';
+            check.textContent = 'radio_button_unchecked';
+          }
+          updateProtoInterests();
+        });
+      });
+
+      // Onboarding 4: interactive friends, search, add all, invite/sync
+      var pFriendBtns = document.querySelectorAll('.proto-add-friend');
+      var pFriendBadge = document.getElementById('proto-friends-badge');
+      var pOnb4Btn = document.getElementById('proto-onb4-continue');
+      var pAddAllBtn = document.getElementById('proto-add-all-btn');
+      var pFriendSearch = document.getElementById('proto-friend-search');
+      var pCopyBtn = document.getElementById('proto-copy-invite');
+      var pSyncBtn = document.getElementById('proto-sync-contacts');
+
+      function updateProtoFriends() {
+        var added = 0;
+        pFriendBtns.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') added++;
+        });
+        pFriendBadge.textContent = added + ' ADDED';
+        pOnb4Btn.textContent = added === 0 ? 'Skip for now' : ('Continue with ' + added + ' Friend' + (added === 1 ? '' : 's'));
+        pAddAllBtn.textContent = added === pFriendBtns.length ? 'All Added' : 'Add All';
+      }
+      function setProtoFriend(btn, add) {
+        btn.setAttribute('aria-pressed', String(add));
+        if (add) {
+          btn.textContent = 'Added';
+          btn.className = 'proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm';
+        } else {
+          btn.textContent = 'Add';
+          btn.className = 'proto-add-friend px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm';
+        }
+      }
+      pFriendBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setProtoFriend(btn, btn.getAttribute('aria-pressed') !== 'true');
+          updateProtoFriends();
+        });
+      });
+      pAddAllBtn.addEventListener('click', function () {
+        var allAdded = Array.prototype.every.call(pFriendBtns, function (b) {
+          return b.getAttribute('aria-pressed') === 'true';
+        });
+        pFriendBtns.forEach(function (b) { setProtoFriend(b, !allAdded); });
+        updateProtoFriends();
+      });
+      pFriendSearch.addEventListener('input', function () {
+        var q = pFriendSearch.value.trim().toLowerCase();
+        document.querySelectorAll('.proto-friend-row').forEach(function (row) {
+          var hay = row.getAttribute('data-p-friend') || '';
+          if (!q || hay.indexOf(q) !== -1) row.classList.remove('hidden');
+          else row.classList.add('hidden');
+        });
+      });
+      pCopyBtn.addEventListener('click', function () {
+        document.getElementById('proto-copy-invite-txt').textContent = 'Link Copied!';
+        pCopyBtn.classList.add('border-neon-green/60');
+      });
+      pSyncBtn.addEventListener('click', function () {
+        var on = pSyncBtn.getAttribute('aria-pressed') === 'true';
+        pSyncBtn.setAttribute('aria-pressed', String(!on));
+        document.getElementById('proto-sync-txt').textContent = !on ? 'Synced!' : 'Sync Contacts';
+        if (!on) pSyncBtn.classList.add('border-neon-green/60');
+        else pSyncBtn.classList.remove('border-neon-green/60');
+      });
+      if (typeof window.handleSignup !== 'function') {
+        window.handleSignup = function () { goTo('onb-3'); };
+      }
+      if (typeof window.handleLogin !== 'function') {
+        window.handleLogin = function () { goTo('tv'); };
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — Add Friends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#F58216',
+        'vintage-gold': '#D9A441',
+        'neon-green': '#45DFA4',
+        'live-red': '#BA1A1A',
+        'on-live-red': '#FFFFFF',
+        'light-primary': '#944A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F58216',
+        'light-on-primary-container': '#301400',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#006C4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00B781',
+        'light-on-tertiary-container': '#002114',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCB',
+        'light-on-surface-variant': '#564336',
+        'light-outline': '#8A7263',
+        'light-outline-variant': '#DDC1B0',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB784',
+        'dark-primary': '#F58216',
+        'dark-on-primary': '#2B1100',
+        'dark-primary-container': '#944A00',
+        'dark-on-primary-container': '#FFDCC6',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5F4100',
+        'dark-on-secondary-container': '#FFDEAA',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#005137',
+        'dark-on-tertiary-container': '#BEFFDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12100E',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#100E0C',
+        'dark-surface-bright': '#383432',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#F5EFEA',
+        'dark-surface-variant': '#564336',
+        'dark-on-surface-variant': '#DDC1B0',
+        'dark-outline': '#A58C7C',
+        'dark-outline-variant': '#3E2D21',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#1E1B19',
+        'dark-inverse-primary': '#944A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'channel-glitch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'channel-glitch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'channel-glitch': 'steps(4, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-background antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-[430px] mx-auto bg-dark-background px-page-margin py-gutter-xl shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Step Progress -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../onboarding_3_interests/code.html" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-1.5 flex-1" aria-label="Step 4 of 5">
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-glow"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-dark-surface-container-high"></span>
+      </div>
+      <span class="font-label text-label-sm text-vintage-gold tabular-nums shrink-0" data-design-text-token="label-sm">04 / 05</span>
+    </header>
+
+    <!-- Add Friends List -->
+    <main class="flex-1 flex flex-col gap-gutter-md py-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Assemble your Squad
+          </h1>
+          <span id="friends-count-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-neon-green border border-neon-green/40 font-label text-label-sm tabular-nums">1 ADDED</span>
+        </div>
+        <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          TV is better when your friends are in the credits. Add people you know.
+        </p>
+      </div>
+
+      <!-- Search & Quick Add All -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="friend-search-input" type="search" placeholder="Search name or @handle..." aria-label="Search friends" class="w-full pl-9 pr-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-sm focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        </div>
+        <button id="add-all-btn" type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-high border border-vintage-gold/50 text-vintage-gold font-label text-label-sm hover:border-amber-glow">
+          Add All
+        </button>
+      </div>
+
+      <ul id="friends-list" class="flex flex-col gap-gutter-sm">
+        <li data-friend-name="priya sharma @priya_vhs mumbai" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya Sharma" class="w-11 h-11 rounded-full object-cover border border-vintage-gold/60 shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Priya Sharma</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@priya_vhs · Mumbai</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="true" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm shrink-0">
+            Added
+          </button>
+        </li>
+
+        <li data-friend-name="kabir verma @kabir_live mumbai" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir Verma" class="w-11 h-11 rounded-full object-cover border border-dark-outline-variant shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Kabir Verma</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@kabir_live · Mumbai</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="false" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0">
+            Add
+          </button>
+        </li>
+
+        <li data-friend-name="zoya khan @zoya_crt pune" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlpFjrn22dsu15j5VoKnr7c2zHIu7dezQ1Rnh6jMT4GOTr1f-2z3OoY8pIiZIMxSrtocsTFRuQTNXTLtjjqDoDbqsYUkh_MvXaJP9VeAFnJqa3-PtD7mqk6EsWulk9ngXJDZleyroo7ThAwRu-A1OqaCRVf8iS3OR1yjZsqBR43iiCtqPuZRq_vbU1V2w6vOfyOH6rPfrtV4ApYNXJsFbkI7soRG3BxpBx-RSftyu1-UE-A2Zx" alt="Zoya Khan" class="w-11 h-11 rounded-full object-cover border border-dark-outline-variant shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Zoya Khan</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@zoya_crt · Pune</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="false" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0">
+            Add
+          </button>
+        </li>
+
+        <li data-friend-name="rohan kapoor @rohan_tape delhi" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-11 h-11 rounded-full bg-dark-primary/20 border border-amber-glow/50 flex items-center justify-center font-headline text-title-md text-amber-glow shrink-0">RK</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Rohan Kapoor</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@rohan_tape · Delhi</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="false" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0">
+            Add
+          </button>
+        </li>
+
+        <li data-friend-name="meera nair @meera_static bangalore" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-11 h-11 rounded-full bg-dark-tertiary-container border border-neon-green/40 flex items-center justify-center font-headline text-title-md text-neon-green shrink-0">MN</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Meera Nair</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@meera_static · Bengaluru</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="false" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0">
+            Add
+          </button>
+        </li>
+
+        <li data-friend-name="dev joshi @dev_late_night goa" class="friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-11 h-11 rounded-full bg-dark-surface-container-high border border-vintage-gold/50 flex items-center justify-center font-headline text-title-md text-vintage-gold shrink-0">DJ</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Dev Joshi</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant truncate" data-design-text-token="label-sm">@dev_late_night · Goa</p>
+            </div>
+          </div>
+          <button type="button" aria-pressed="false" class="add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0">
+            Add
+          </button>
+        </li>
+      </ul>
+
+      <!-- Extra Invite Options -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="copy-invite-btn" type="button" class="p-gutter-md rounded-lg bg-dark-surface-container border border-vintage-gold/45 hover:border-amber-glow text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-amber-glow shrink-0" aria-hidden="true">link</span>
+          <div class="min-w-0">
+            <p id="copy-invite-title" class="font-title text-title-md text-dark-on-surface truncate">Invite Link</p>
+            <p id="copy-invite-sub" class="font-body text-body-sm text-dark-on-surface-variant truncate">Share squad code</p>
+          </div>
+        </button>
+
+        <button id="sync-contacts-btn" type="button" aria-pressed="false" class="p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <span id="sync-contacts-icon" class="material-symbols-outlined text-[20px] text-vintage-gold shrink-0" aria-hidden="true">contacts</span>
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-dark-on-surface truncate">Sync Contacts</p>
+            <p id="sync-contacts-sub" class="font-body text-body-sm text-dark-on-surface-variant truncate">Find phonebook</p>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- Primary CTA -->
+    <footer>
+      <a id="friends-continue-btn" href="../onboarding_5_start_watching/code.html" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(245,130,22,0.45)] border border-amber-glow hover:brightness-110">
+        <span id="friends-continue-label" data-design-text-token="label-lg">Continue with 1 Friend</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var auth = window.DeadChannelAuth;
+      var api = window.DeadChannelAPI;
+      var countBadge = document.getElementById('friends-count-badge');
+      var ctaLabel = document.getElementById('friends-continue-label');
+      var searchInput = document.getElementById('friend-search-input');
+      var addAllBtn = document.getElementById('add-all-btn');
+      var copyBtn = document.getElementById('copy-invite-btn');
+      var syncBtn = document.getElementById('sync-contacts-btn');
+      var friendsList = document.getElementById('friends-list');
+
+      // Fallback demo mode when Supabase placeholders are not yet configured
+      if (!auth || !auth.isConfigured()) {
+        var btns = document.querySelectorAll('.add-friend-btn');
+        function updateCountsDemo() {
+          var added = 0;
+          btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') added++; });
+          countBadge.textContent = added + ' ADDED';
+          ctaLabel.textContent = added === 0 ? 'Skip for now' : ('Continue with ' + added + ' Friend' + (added === 1 ? '' : 's'));
+          addAllBtn.textContent = added === btns.length ? 'All Added' : 'Add All';
+        }
+        function setFriendAddedDemo(btn, add) {
+          btn.setAttribute('aria-pressed', String(add));
+          btn.textContent = add ? 'Added' : 'Add';
+          btn.className = add
+            ? 'add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm shrink-0'
+            : 'add-friend-btn px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm shrink-0';
+        }
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setFriendAddedDemo(btn, btn.getAttribute('aria-pressed') !== 'true');
+            updateCountsDemo();
+          });
+        });
+        addAllBtn.addEventListener('click', function () {
+          var allAdded = Array.prototype.every.call(btns, function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+          btns.forEach(function (b) { setFriendAddedDemo(b, !allAdded); });
+          updateCountsDemo();
+        });
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('.friend-row').forEach(function (row) {
+            var hay = row.getAttribute('data-friend-name') || '';
+            if (!q || hay.indexOf(q) !== -1) row.classList.remove('hidden');
+            else row.classList.add('hidden');
+          });
+        });
+        copyBtn.addEventListener('click', function () {
+          document.getElementById('copy-invite-title').textContent = 'Link Copied!';
+          copyBtn.classList.add('border-neon-green/60');
+        });
+        syncBtn.addEventListener('click', function () {
+          document.getElementById('sync-contacts-sub').textContent = 'Search @handle above';
+        });
+        updateCountsDemo();
+        return;
+      }
+
+      var currentUser = null;
+      var currentProfile = null;
+      var friendships = [];
+      var profileMap = {};
+      var searchResults = [];
+      var searchTimer = null;
+
+      function initials(name, username) {
+        var src = (name || username || 'DC').trim();
+        var parts = src.split(/\s+/);
+        return parts.length >= 2
+          ? (parts[0][0] + parts[1][0]).toUpperCase()
+          : src.slice(0, 2).toUpperCase();
+      }
+
+      function renderAvatar(p) {
+        if (p && p.avatar_url) {
+          var img = document.createElement('img');
+          img.src = p.avatar_url;
+          img.alt = p.full_name || p.username || 'User';
+          img.className = 'w-11 h-11 rounded-full object-cover border border-vintage-gold/60 shrink-0';
+          return img;
+        }
+        var box = document.createElement('div');
+        box.className = 'w-11 h-11 rounded-full bg-dark-primary/20 border border-amber-glow/50 flex items-center justify-center font-headline text-title-md text-amber-glow shrink-0';
+        box.textContent = initials(p && p.full_name, p && p.username);
+        return box;
+      }
+
+      function findRelationship(otherId) {
+        return friendships.find(function (f) {
+          return (f.requester_id === currentUser.id && f.addressee_id === otherId) ||
+                 (f.addressee_id === currentUser.id && f.requester_id === otherId);
+        }) || null;
+      }
+
+      function createPersonRow(person, actionsEl) {
+        var li = document.createElement('li');
+        li.className = 'friend-row flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant';
+        var left = document.createElement('div');
+        left.className = 'flex items-center gap-gutter-sm min-w-0';
+        left.appendChild(renderAvatar(person));
+        var meta = document.createElement('div');
+        meta.className = 'min-w-0';
+        var nameEl = document.createElement('p');
+        nameEl.className = 'font-title text-title-md text-dark-on-surface truncate';
+        nameEl.textContent = person.full_name || '@' + (person.username || 'user');
+        var handleEl = document.createElement('p');
+        handleEl.className = 'font-label text-label-sm text-dark-on-surface-variant truncate';
+        handleEl.textContent = '@' + (person.username || 'user') + (person.city ? ' · ' + person.city : '');
+        meta.appendChild(nameEl);
+        meta.appendChild(handleEl);
+        left.appendChild(meta);
+        li.appendChild(left);
+        li.appendChild(actionsEl);
+        return li;
+      }
+
+      function appendSectionLabel(text) {
+        var li = document.createElement('li');
+        li.className = 'font-label text-label-sm text-vintage-gold uppercase tracking-wider pt-gutter-xs';
+        li.textContent = text;
+        friendsList.appendChild(li);
+      }
+
+      function render() {
+        friendsList.innerHTML = '';
+        var incoming = friendships.filter(function (f) {
+          return f.status === 'pending' && f.addressee_id === currentUser.id;
+        });
+        var outgoing = friendships.filter(function (f) {
+          return f.status === 'pending' && f.requester_id === currentUser.id;
+        });
+        var accepted = friendships.filter(function (f) {
+          return f.status === 'accepted';
+        });
+
+        countBadge.textContent = accepted.length + ' FRIENDS' + (incoming.length ? ' · ' + incoming.length + ' REQ' : '');
+        ctaLabel.textContent = (accepted.length + outgoing.length) === 0
+          ? 'Skip for now'
+          : ('Continue (' + accepted.length + ' friends, ' + outgoing.length + ' pending)');
+
+        if (searchInput.value.trim().length >= 2) {
+          appendSectionLabel('Search Results');
+          if (searchResults.length === 0) {
+            var emptySearch = document.createElement('li');
+            emptySearch.className = 'p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant font-body text-body-sm text-dark-on-surface-variant';
+            emptySearch.textContent = 'No matching users found.';
+            friendsList.appendChild(emptySearch);
+          } else {
+            searchResults.forEach(function (person) {
+              var rel = findRelationship(person.id);
+              var wrap = document.createElement('div');
+              wrap.className = 'flex items-center gap-gutter-xs shrink-0';
+              if (!rel || rel.status === 'declined') {
+                var addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm';
+                addBtn.textContent = 'Request';
+                addBtn.addEventListener('click', async function () {
+                  addBtn.disabled = true;
+                  addBtn.textContent = '...';
+                  try {
+                    if (rel && rel.status === 'declined') await api.removeFriendship(rel.id);
+                    await api.sendFriendRequest(person.id);
+                    await refreshFriendships();
+                  } catch (err) {
+                    auth.showToast(err.message || 'Could not send request', true);
+                    addBtn.disabled = false;
+                    addBtn.textContent = 'Request';
+                  }
+                });
+                wrap.appendChild(addBtn);
+              } else if (rel.status === 'pending' && rel.requester_id === currentUser.id) {
+                var pend = document.createElement('span');
+                pend.className = 'px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high text-amber-glow border border-amber-glow/40 font-label text-label-sm';
+                pend.textContent = 'Pending';
+                wrap.appendChild(pend);
+              } else if (rel.status === 'accepted') {
+                var ok = document.createElement('span');
+                ok.className = 'px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm';
+                ok.textContent = 'Friends';
+                wrap.appendChild(ok);
+              }
+              friendsList.appendChild(createPersonRow(person, wrap));
+            });
+          }
+        }
+
+        if (incoming.length > 0) {
+          appendSectionLabel('Incoming Requests');
+          incoming.forEach(function (f) {
+            var person = profileMap[f.requester_id] || { id: f.requester_id, username: 'user' };
+            var wrap = document.createElement('div');
+            wrap.className = 'flex items-center gap-gutter-xs shrink-0';
+            var acc = document.createElement('button');
+            acc.type = 'button';
+            acc.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm';
+            acc.textContent = 'Accept';
+            acc.addEventListener('click', async function () {
+              acc.disabled = true;
+              await api.respondFriendRequest(f.id, 'accepted');
+              await refreshFriendships();
+            });
+            var dec = document.createElement('button');
+            dec.type = 'button';
+            dec.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm';
+            dec.textContent = 'Decline';
+            dec.addEventListener('click', async function () {
+              dec.disabled = true;
+              await api.respondFriendRequest(f.id, 'declined');
+              await refreshFriendships();
+            });
+            wrap.appendChild(acc);
+            wrap.appendChild(dec);
+            friendsList.appendChild(createPersonRow(person, wrap));
+          });
+        }
+
+        if (outgoing.length > 0) {
+          appendSectionLabel('Sent Requests');
+          outgoing.forEach(function (f) {
+            var person = profileMap[f.addressee_id] || { id: f.addressee_id, username: 'user' };
+            var cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high text-amber-glow border border-amber-glow/40 font-label text-label-sm shrink-0';
+            cancelBtn.textContent = 'Pending · Cancel';
+            cancelBtn.addEventListener('click', async function () {
+              cancelBtn.disabled = true;
+              await api.removeFriendship(f.id);
+              await refreshFriendships();
+            });
+            friendsList.appendChild(createPersonRow(person, cancelBtn));
+          });
+        }
+
+        if (accepted.length > 0) {
+          appendSectionLabel('Your Squad Friends');
+          accepted.forEach(function (f) {
+            var otherId = f.requester_id === currentUser.id ? f.addressee_id : f.requester_id;
+            var person = profileMap[otherId] || { id: otherId, username: 'friend' };
+            var badge = document.createElement('span');
+            badge.className = 'px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm shrink-0';
+            badge.textContent = 'Added';
+            friendsList.appendChild(createPersonRow(person, badge));
+          });
+        }
+
+        if (friendsList.children.length === 0) {
+          var emptyState = document.createElement('li');
+          emptyState.className = 'p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant text-center font-body text-body-sm text-dark-on-surface-variant';
+          emptyState.textContent = 'Search at least 2 characters above to find friends by name or @username.';
+          friendsList.appendChild(emptyState);
+        }
+      }
+
+      async function refreshFriendships() {
+        friendships = await api.listFriendships();
+        var ids = [];
+        friendships.forEach(function (f) {
+          if (f.requester_id !== currentUser.id) ids.push(f.requester_id);
+          if (f.addressee_id !== currentUser.id) ids.push(f.addressee_id);
+        });
+        var profiles = await api.getVisibleProfiles(ids);
+        profileMap = {};
+        profiles.forEach(function (p) { profileMap[p.id] = p; });
+        render();
+      }
+
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        var q = searchInput.value.trim();
+        if (q.length < 2) {
+          searchResults = [];
+          render();
+          return;
+        }
+        searchTimer = setTimeout(async function () {
+          try {
+            searchResults = await api.searchProfiles(q);
+            render();
+          } catch (err) {
+            auth.showToast(err.message || 'Search limit reached', true);
+          }
+        }, 300);
+      });
+
+      addAllBtn.addEventListener('click', async function () {
+        var targets = searchResults.filter(function (p) {
+          var rel = findRelationship(p.id);
+          return !rel;
+        });
+        if (targets.length === 0) {
+          auth.showToast('Search for friends first to send requests.', false);
+          return;
+        }
+        addAllBtn.disabled = true;
+        try {
+          for (var i = 0; i < targets.length; i++) {
+            await api.sendFriendRequest(targets[i].id);
+          }
+          await refreshFriendships();
+          auth.showToast('Sent ' + targets.length + ' friend request(s).', false);
+        } catch (err) {
+          auth.showToast(err.message || 'Could not send requests', true);
+        } finally {
+          addAllBtn.disabled = false;
+        }
+      });
+
+      copyBtn.addEventListener('click', async function () {
+        var handle = currentProfile && currentProfile.username ? '?ref=' + currentProfile.username : '';
+        var link = new URL('../onboarding_1_welcome/code.html' + handle, window.location.href).href;
+        try {
+          await navigator.clipboard.writeText(link);
+        } catch (e) {}
+        document.getElementById('copy-invite-title').textContent = 'Link Copied!';
+        document.getElementById('copy-invite-sub').textContent = handle ? ('@' + currentProfile.username) : 'Share invite';
+        copyBtn.classList.add('border-neon-green/60');
+      });
+
+      syncBtn.addEventListener('click', async function () {
+        if (navigator.contacts && typeof navigator.contacts.select === 'function') {
+          try {
+            var picked = await navigator.contacts.select(['name'], { multiple: true });
+            if (picked && picked.length > 0 && picked[0].name && picked[0].name[0]) {
+              searchInput.value = picked[0].name[0];
+              searchInput.dispatchEvent(new Event('input'));
+              document.getElementById('sync-contacts-sub').textContent = 'Searching contact';
+              return;
+            }
+          } catch (e) {}
+        }
+        document.getElementById('sync-contacts-sub').textContent = 'Search @handle above';
+        searchInput.focus();
+      });
+
+      (async function init() {
+        var state = await auth.requireAuth();
+        if (!state.session) return;
+        currentUser = state.user;
+        currentProfile = state.profile;
+        if (!currentProfile || !Array.isArray(currentProfile.interests) || currentProfile.interests.length < 3) {
+          window.location.replace(auth.ROUTES.interests);
+          return;
+        }
+        await refreshFriendships();
+        api.subscribeFriendships(function () {
+          refreshFriendships().catch(function () {});
+        });
+      })();
+    })();
+  </script>
+
+
+</body></html>

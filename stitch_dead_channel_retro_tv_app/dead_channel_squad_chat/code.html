@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — Squad Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#F58216',
+        'vintage-gold': '#D9A441',
+        'neon-green': '#45DFA4',
+        'live-red': '#BA1A1A',
+        'on-live-red': '#FFFFFF',
+        'light-primary': '#944A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F58216',
+        'light-on-primary-container': '#301400',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#006C4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00B781',
+        'light-on-tertiary-container': '#002114',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCB',
+        'light-on-surface-variant': '#564336',
+        'light-outline': '#8A7263',
+        'light-outline-variant': '#DDC1B0',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB784',
+        'dark-primary': '#F58216',
+        'dark-on-primary': '#2B1100',
+        'dark-primary-container': '#944A00',
+        'dark-on-primary-container': '#FFDCC6',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5F4100',
+        'dark-on-secondary-container': '#FFDEAA',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#005137',
+        'dark-on-tertiary-container': '#BEFFDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12100E',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#100E0C',
+        'dark-surface-bright': '#383432',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#F5EFEA',
+        'dark-surface-variant': '#564336',
+        'dark-on-surface-variant': '#DDC1B0',
+        'dark-outline': '#A58C7C',
+        'dark-outline-variant': '#3E2D21',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#1E1B19',
+        'dark-inverse-primary': '#944A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'channel-glitch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'channel-glitch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'channel-glitch': 'steps(4, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.25) 3px,
+        rgba(0, 0, 0, 0.25) 4px
+      );
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-background antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[430px] mx-auto bg-dark-background relative shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Chat Header -->
+    <header class="sticky top-0 z-30 bg-dark-background/95 border-b border-dark-outline-variant/50 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../dead_channel_squad/code.html" aria-label="Back to Squad" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-amber-glow shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <img id="chat-header-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrD0CVJQ0M09TXLQXabsZzvrfTTx52WzXqeHVtV37MV0cQfyHxdKES-pIRUXX1vtDNWXZjCnOIgP8IHTnfd61TgEGhv1PCc_NURaX4-n9wXgQxldPJCTY2TarZEQ5HTdL-_aDB-IyYydmSgmmqdFY07elkQbcvaQt5CXl28PbMs8PwGRt4dc2M9-zzwgsr2mUa-4A85Eq697ZzAes2CXnZHjC1fwfKIrzA5778QM6c0EgcviMk93D3my0A" alt="Chai &amp; Chaos" class="w-10 h-10 rounded-md object-cover border border-neon-green/60 shrink-0">
+        <div class="min-w-0">
+          <h1 id="chat-header-title" class="font-title text-title-md text-dark-on-surface truncate leading-tight" data-design-text-token="title-md">Chai &amp; Chaos</h1>
+          <p id="chat-header-sub" class="font-label text-label-sm text-neon-green tabular-nums" data-design-text-token="label-sm">8 MEMBERS · 3 ONLINE</p>
+        </div>
+      </div>
+
+      <a id="chat-group-tv-btn" href="../dead_channel_tv/code.html" aria-label="Start Group TV" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-dark-tertiary-container text-dark-on-tertiary-container border border-neon-green/50 font-label text-label-sm shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span>
+        <span data-design-text-token="label-sm">Group TV</span>
+      </a>
+    </header>
+
+    <!-- Chat Stream -->
+    <main id="chat-stream" class="flex-1 flex flex-col gap-gutter-md px-page-margin py-gutter-lg">
+
+      <div class="flex justify-center">
+        <span class="px-gutter-md py-0.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+          TODAY · 9:34 PM
+        </span>
+      </div>
+
+      <!-- Incoming Message 1 -->
+      <div class="flex items-end gap-gutter-sm max-w-[85%]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj--wmr6mjnCdO5xb8kQrO-Ed39rdmAqpuGl5btq2Bq95dnbyGUieGTCssxcD6RZeHyv6pG0j0myU-rvZ04QKvdvtZFw_qUy6GvyyLIDt7YJhgQbzMJVMtQIW-MBKL49nOtMuhhyjDhPoAGc1WyMQd6VqEoiT-BbwlL9xIMZUanEjUAc0PvX5KUg9COT6YuUFH_Ww6VJvlU7-ypxYW9zQhK0KBPItnTWA127uG4whajMRcN8SH" alt="Priya" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant shrink-0">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-vintage-gold" data-design-text-token="label-sm">Priya</span>
+          <div class="rounded-lg rounded-bl-sm bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm">
+            <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              Did News 24 seriously just run a breaking story on Aryan&#39;s chai intake??
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">9:35 PM</span>
+        </div>
+      </div>
+
+      <!-- Incoming Rich Shared Broadcast Card -->
+      <div class="flex items-end gap-gutter-sm max-w-[90%]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLm2lsx0CsiMAlc-xMvbYxsZPwS1L4K0R5crqv4eWEnLniank4wXk8lZHeGRXil4E2e-qA-kbZxjVoBHwHmWascLu_075UZ9aJfPbG8pNfwv4_NX_5jbgtp_sJVRJFPJZtzMSNCxjaVBYaL7wAJKpLeGVw2ghauZ84cnvKg6xa8KIcgJcGnIElB6Ums17x8DA89OqIc7BWwQtMiC56C6eiC3quC-68lmTlcMF76SgorQpgr9LoAQ" alt="Kabir" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant shrink-0">
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-sm text-neon-green" data-design-text-token="label-sm">Kabir shared a broadcast</span>
+          <article class="rounded-lg bg-dark-surface-container border border-amber-glow/50 overflow-hidden">
+            <div class="relative aspect-[16/9] w-full bg-dark-surface-dim">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="News 24 shared broadcast" class="w-full h-full object-cover">
+              <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-lowest/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                CH 01 · NEWS 24
+              </span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">
+                  Aryan ne aaj teesri chai pi.
+                </h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  01:42 · Personalized AI clip
+                </p>
+              </div>
+              <a href="../dead_channel_tv/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-md">Play</span>
+              </a>
+            </div>
+          </article>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">9:36 PM</span>
+        </div>
+      </div>
+
+      <!-- Outgoing Message -->
+      <div class="flex flex-col items-end gap-gutter-xs self-end max-w-[82%]">
+        <div class="rounded-lg rounded-br-sm bg-dark-primary-container border border-amber-glow/50 px-gutter-md py-gutter-sm">
+          <p class="font-body text-body-md text-dark-on-primary-container text-pretty" data-design-text-token="body-md">
+            Hey, it was raining! That third cup was medically necessary.
+          </p>
+        </div>
+        <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">9:37 PM</span>
+      </div>
+
+    </main>
+
+    <!-- Broadcast Share Picker Drawer -->
+    <div id="share-broadcast-drawer" hidden class="sticky bottom-32 z-30 mx-page-margin mb-gutter-sm rounded-lg bg-dark-surface-container border border-amber-glow/60 p-gutter-md flex flex-col gap-gutter-sm shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="font-title text-title-md text-dark-on-surface">Share a Broadcast</span>
+        <button id="close-share-drawer-btn" type="button" aria-label="Close broadcast picker" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="share-broadcast-list" class="flex flex-col gap-gutter-xs max-h-48 overflow-y-auto"></div>
+    </div>
+
+    <!-- Message Composer Bar -->
+    <div class="sticky bottom-16 z-20 bg-dark-surface-container-low border-t border-dark-outline-variant/60 px-page-margin py-gutter-sm">
+      <form id="chat-form" class="flex items-center gap-gutter-sm">
+        <button id="open-share-drawer-btn" type="button" aria-label="Share a TV broadcast" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-vintage-gold hover:border-amber-glow shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tv</span>
+        </button>
+        <input id="chat-input" type="text" placeholder="Message Chai &amp; Chaos..." aria-label="Message input" class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-amber-glow focus:ring-1 focus:ring-amber-glow focus:outline-none">
+        <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary border border-amber-glow hover:brightness-110 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Persistent 5-Tab Bottom Navigation (verbatim shell parity, Squad active) -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../dead_channel_tv/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tv</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">TV</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_squad/code.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-primary bg-dark-primary/10 shadow-[inset_0_0_12px_rgba(245,130,22,0.18)]">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Squad</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_awards/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Awards</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_saved/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_profile/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var auth = window.DeadChannelAuth;
+      var api = window.DeadChannelAPI;
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var stream = document.getElementById('chat-stream');
+      var headerTitle = document.getElementById('chat-header-title');
+      var headerSub = document.getElementById('chat-header-sub');
+      var headerAvatar = document.getElementById('chat-header-avatar');
+      var groupTvBtn = document.getElementById('chat-group-tv-btn');
+      var shareDrawer = document.getElementById('share-broadcast-drawer');
+      var shareList = document.getElementById('share-broadcast-list');
+      var openShareBtn = document.getElementById('open-share-drawer-btn');
+      var closeShareBtn = document.getElementById('close-share-drawer-btn');
+
+      if (!auth || !auth.isConfigured()) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = input.value.trim();
+          if (!text) return;
+          var wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col items-end gap-gutter-xs self-end max-w-[82%]';
+          var bubble = document.createElement('div');
+          bubble.className = 'rounded-lg rounded-br-sm bg-dark-primary-container border border-amber-glow/50 px-gutter-md py-gutter-sm';
+          var p = document.createElement('p');
+          p.className = 'font-body text-body-md text-dark-on-primary-container text-pretty';
+          p.textContent = text;
+          bubble.appendChild(p);
+          var ts = document.createElement('span');
+          ts.className = 'font-label text-label-sm text-dark-on-surface-variant tabular-nums';
+          ts.textContent = 'Just now';
+          wrapper.appendChild(bubble);
+          wrapper.appendChild(ts);
+          stream.appendChild(wrapper);
+          input.value = '';
+        });
+        return;
+      }
+
+      var currentUser = null;
+      var mode = null; // 'squad' | 'dm'
+      var targetId = null;
+      var profileMap = {};
+      var renderedIds = new Set();
+      var FALLBACK_THUMB = 'https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs';
+
+      function formatTime(iso) {
+        if (!iso) return 'Just now';
+        return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      }
+
+      function renderBroadcastCard(b) {
+        var art = document.createElement('article');
+        art.className = 'rounded-lg bg-dark-surface-container border border-amber-glow/50 overflow-hidden';
+        var chNum = (b.channels && b.channels.channel_num) || 'CH 01';
+        var chTitle = (b.channels && b.channels.title) || 'DEAD CHANNEL';
+        art.innerHTML =
+          '<div class="relative aspect-[16/9] w-full bg-dark-surface-dim">' +
+            '<img src="' + (b.thumbnail_url || FALLBACK_THUMB) + '" alt="" class="w-full h-full object-cover">' +
+            '<div class="crt-scanlines absolute inset-0 pointer-events-none"></div>' +
+            '<span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-lowest/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-sm tabular-nums"></span>' +
+          '</div>' +
+          '<div class="p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+            '<div class="min-w-0">' +
+              '<h2 class="font-title text-title-md text-dark-on-surface truncate"></h2>' +
+              '<p class="font-body text-body-sm text-dark-on-surface-variant"></p>' +
+            '</div>' +
+            '<a href="../dead_channel_tv/code.html?broadcast_id=' + encodeURIComponent(b.id) + '" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md shrink-0">' +
+              '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span><span>Play</span>' +
+            '</a>' +
+          '</div>';
+        art.querySelector('span').textContent = chNum + ' · ' + chTitle.toUpperCase();
+        art.querySelector('h2').textContent = b.headline || b.title;
+        art.querySelector('p').textContent = (b.duration_sec || 6) + 's · Personalized broadcast';
+        return art;
+      }
+
+      function appendMessage(msg) {
+        if (!msg || (msg.id && renderedIds.has(msg.id))) return;
+        if (msg.id) renderedIds.add(msg.id);
+        var mine = msg.sender_id === currentUser.id;
+        var sender = profileMap[msg.sender_id] || { full_name: 'Friend', username: 'user' };
+        var ts = formatTime(msg.created_at);
+
+        if (mine) {
+          var wrap = document.createElement('div');
+          wrap.className = 'flex flex-col items-end gap-gutter-xs self-end max-w-[85%]';
+          if (msg.broadcasts) {
+            wrap.appendChild(renderBroadcastCard(msg.broadcasts));
+          }
+          if (msg.body) {
+            var bubble = document.createElement('div');
+            bubble.className = 'rounded-lg rounded-br-sm bg-dark-primary-container border border-amber-glow/50 px-gutter-md py-gutter-sm';
+            var p = document.createElement('p');
+            p.className = 'font-body text-body-md text-dark-on-primary-container text-pretty';
+            p.textContent = msg.body;
+            bubble.appendChild(p);
+            wrap.appendChild(bubble);
+          }
+          var tEl = document.createElement('span');
+          tEl.className = 'font-label text-label-sm text-dark-on-surface-variant tabular-nums';
+          tEl.textContent = ts;
+          wrap.appendChild(tEl);
+          stream.appendChild(wrap);
+        } else {
+          var row = document.createElement('div');
+          row.className = 'flex items-end gap-gutter-sm max-w-[88%]';
+          var av = document.createElement('img');
+          av.src = sender.avatar_url || FALLBACK_THUMB;
+          av.alt = sender.full_name || sender.username || 'User';
+          av.className = 'w-8 h-8 rounded-full object-cover border border-dark-outline-variant shrink-0';
+          row.appendChild(av);
+
+          var col = document.createElement('div');
+          col.className = 'flex flex-col gap-gutter-xs w-full';
+          var nm = document.createElement('span');
+          nm.className = 'font-label text-label-sm text-vintage-gold';
+          nm.textContent = (sender.full_name || '@' + (sender.username || 'user')).split(/\s+/)[0];
+          col.appendChild(nm);
+
+          if (msg.broadcasts) {
+            col.appendChild(renderBroadcastCard(msg.broadcasts));
+          }
+          if (msg.body) {
+            var b2 = document.createElement('div');
+            b2.className = 'rounded-lg rounded-bl-sm bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm';
+            var p2 = document.createElement('p');
+            p2.className = 'font-body text-body-md text-dark-on-surface text-pretty';
+            p2.textContent = msg.body;
+            b2.appendChild(p2);
+            col.appendChild(b2);
+          }
+          var t2 = document.createElement('span');
+          t2.className = 'font-label text-label-sm text-dark-on-surface-variant tabular-nums';
+          t2.textContent = ts;
+          col.appendChild(t2);
+          row.appendChild(col);
+          stream.appendChild(row);
+        }
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+
+      async function sendCurrentMessage(text, sharedBroadcastId) {
+        if (!mode || !targetId) return;
+        var payload = {
+          squadId: mode === 'squad' ? targetId : null,
+          recipientId: mode === 'dm' ? targetId : null,
+          body: text || null,
+          sharedBroadcastId: sharedBroadcastId || null,
+        };
+        var inserted = await api.sendMessage(payload);
+        if (sharedBroadcastId) {
+          inserted.broadcasts = await api.getBroadcastById(sharedBroadcastId);
+        }
+        appendMessage(inserted);
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        input.disabled = true;
+        try {
+          await sendCurrentMessage(text, null);
+          input.value = '';
+        } catch (err) {
+          auth.showToast(err.message || 'Could not send message (check friend/squad permissions)', true);
+        } finally {
+          input.disabled = false;
+          input.focus();
+        }
+      });
+
+      openShareBtn.addEventListener('click', async function () {
+        if (!shareDrawer.hasAttribute('hidden')) {
+          shareDrawer.setAttribute('hidden', '');
+          return;
+        }
+        shareList.innerHTML = '<p class="font-body text-body-sm text-dark-on-surface-variant">Loading broadcasts...</p>';
+        shareDrawer.removeAttribute('hidden');
+        try {
+          var list = await api.listBroadcasts(12);
+          shareList.innerHTML = '';
+          if (list.length === 0) {
+            shareList.innerHTML = '<p class="font-body text-body-sm text-dark-on-surface-variant">No broadcasts yet.</p>';
+            return;
+          }
+          list.forEach(function (b) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant hover:border-amber-glow flex items-center justify-between gap-gutter-sm';
+            btn.innerHTML = '<span class="font-title text-title-md text-dark-on-surface truncate"></span><span class="font-label text-label-sm text-amber-glow shrink-0">SEND</span>';
+            btn.querySelector('span').textContent = b.headline || b.title;
+            btn.addEventListener('click', async function () {
+              shareDrawer.setAttribute('hidden', '');
+              try {
+                await sendCurrentMessage(null, b.id);
+              } catch (err) {
+                auth.showToast(err.message || 'Could not share broadcast', true);
+              }
+            });
+            shareList.appendChild(btn);
+          });
+        } catch (err) {
+          shareList.innerHTML = '<p class="font-body text-body-sm text-dark-error">Failed to load broadcasts.</p>';
+        }
+      });
+      closeShareBtn.addEventListener('click', function () {
+        shareDrawer.setAttribute('hidden', '');
+      });
+
+      (async function init() {
+        var state = await auth.requireAuth({ requireOnboarding: true });
+        if (!state.session) return;
+        currentUser = state.user;
+        profileMap[currentUser.id] = state.profile || { id: currentUser.id, username: 'me' };
+
+        var params = new URLSearchParams(window.location.search);
+        var squadId = params.get('squad_id');
+        var dmUserId = params.get('dm_user_id');
+
+        if (!squadId && !dmUserId) {
+          var squads = await api.listMySquads();
+          if (squads.length > 0) squadId = squads[0].id;
+        }
+
+        stream.innerHTML = '<p class="text-center font-label text-label-sm text-dark-on-surface-variant">LOADING SIGNAL...</p>';
+
+        if (squadId) {
+          mode = 'squad';
+          targetId = squadId;
+          var mySquads = await api.listMySquads();
+          var sq = mySquads.find(function (s) { return s.id === squadId; });
+          if (!sq) {
+            stream.innerHTML = '<p class="text-center font-body text-body-md text-dark-error">You are not a member of this squad.</p>';
+            form.querySelector('button[type="submit"]').disabled = true;
+            return;
+          }
+          headerTitle.textContent = sq.name;
+          if (sq.cover_url) headerAvatar.src = sq.cover_url;
+          groupTvBtn.href = '../dead_channel_tv/code.html?squad_id=' + encodeURIComponent(squadId);
+          input.placeholder = 'Message ' + sq.name + '...';
+
+          var members = await api.listSquadMembers(squadId);
+          var profiles = await api.getVisibleProfiles(members.map(function (m) { return m.user_id; }));
+          var online = 0;
+          var fiveMinAgo = Date.now() - 5 * 60 * 1000;
+          profiles.forEach(function (p) {
+            profileMap[p.id] = p;
+            if (p.last_seen_at && new Date(p.last_seen_at).getTime() >= fiveMinAgo) online++;
+          });
+          headerSub.textContent = members.length + ' MEMBERS · ' + online + ' ONLINE';
+
+          var msgs = await api.listSquadMessages(squadId, 60);
+          stream.innerHTML = '';
+          if (msgs.length === 0) {
+            stream.innerHTML = '<p class="text-center font-body text-body-sm text-dark-on-surface-variant">No messages yet. Break the static!</p>';
+          } else {
+            msgs.forEach(appendMessage);
+          }
+          api.markSquadRead(squadId).catch(function () {});
+
+          api.subscribeMessages({ squadId: squadId }, async function (newMsg) {
+            if (newMsg.shared_broadcast_id && !newMsg.broadcasts) {
+              newMsg.broadcasts = await api.getBroadcastById(newMsg.shared_broadcast_id).catch(function () { return null; });
+            }
+            appendMessage(newMsg);
+            api.markSquadRead(squadId).catch(function () {});
+          });
+        } else if (dmUserId) {
+          mode = 'dm';
+          targetId = dmUserId;
+          groupTvBtn.setAttribute('hidden', '');
+          var pList = await api.getVisibleProfiles([dmUserId]);
+          var friend = pList[0];
+          if (!friend) {
+            headerTitle.textContent = 'Direct Message';
+            headerSub.textContent = 'RESTRICTED';
+            stream.innerHTML = '<p class="text-center font-body text-body-md text-dark-error">You can only message accepted friends or shared-squad members.</p>';
+            form.querySelector('button[type="submit"]').disabled = true;
+            return;
+          }
+          profileMap[friend.id] = friend;
+          headerTitle.textContent = friend.full_name || '@' + (friend.username || 'friend');
+          headerSub.textContent = '@' + (friend.username || 'friend');
+          if (friend.avatar_url) headerAvatar.src = friend.avatar_url;
+          input.placeholder = 'Message ' + headerTitle.textContent + '...';
+
+          var dmMsgs = await api.listDirectMessages(dmUserId, 60);
+          stream.innerHTML = '';
+          if (dmMsgs.length === 0) {
+            stream.innerHTML = '<p class="text-center font-body text-body-sm text-dark-on-surface-variant">Say hello to ' + headerTitle.textContent + '!</p>';
+          } else {
+            dmMsgs.forEach(appendMessage);
+          }
+          api.markDmRead(dmUserId).catch(function () {});
+
+          api.subscribeMessages({ dmUserId: dmUserId }, async function (newMsg) {
+            if (newMsg.squad_id) return;
+            var isThisDm =
+              (newMsg.sender_id === dmUserId && newMsg.recipient_id === currentUser.id) ||
+              (newMsg.sender_id === currentUser.id && newMsg.recipient_id === dmUserId);
+            if (!isThisDm) return;
+            if (newMsg.shared_broadcast_id && !newMsg.broadcasts) {
+              newMsg.broadcasts = await api.getBroadcastById(newMsg.shared_broadcast_id).catch(function () { return null; });
+            }
+            appendMessage(newMsg);
+            if (newMsg.sender_id === dmUserId) {
+              api.markDmRead(dmUserId).catch(function () {});
+            }
+          });
+        } else {
+          stream.innerHTML = '<p class="text-center font-body text-body-md text-dark-on-surface-variant">Join or create a squad first to start chatting.</p>';
+          form.querySelector('button[type="submit"]').disabled = true;
+        }
+      })();
+    })();
+  </script>
+
+
+</body></html>

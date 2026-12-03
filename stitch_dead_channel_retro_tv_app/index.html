@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — Tuning In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'amber-glow': '#F58216',
+            'vintage-gold': '#D9A441',
+            'neon-green': '#45DFA4',
+            'dark-background': '#12100E',
+            'dark-surface-dim': '#100E0C',
+            'dark-on-surface': '#F5EFEA',
+            'dark-on-surface-variant': '#DDC1B0',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            label: ['"Space Mono"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./shared/config.js"></script>
+  <script src="./shared/supabase-client.js"></script>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface antialiased">
+  <main class="min-h-screen flex flex-col items-center justify-center max-w-[430px] mx-auto bg-dark-background px-6 text-center gap-4 shadow-2xl">
+    <svg width="42" height="26" viewBox="0 0 26 16" fill="none" aria-hidden="true" class="text-vintage-gold">
+      <path d="M7 1L13 6L19 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      <rect x="4" y="6" width="18" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect>
+    </svg>
+    <h1 class="font-display text-3xl italic tracking-tight text-dark-on-surface">DEAD CHANNEL</h1>
+    <p id="boot-status" class="font-label text-xs text-amber-glow uppercase tracking-wider">TUNING SIGNAL...</p>
+  </main>
+  <script>
+    (async function () {
+      var auth = window.DeadChannelAuth;
+      if (!auth || !auth.isConfigured()) {
+        window.location.replace('./onboarding_1_welcome/code.html');
+        return;
+      }
+      try {
+        var session = await auth.getSession();
+        if (!session) {
+          window.location.replace('./onboarding_1_welcome/code.html');
+          return;
+        }
+        var profile = await auth.getCurrentProfile();
+        if (profile && profile.onboarding_completed) {
+          window.location.replace('./dead_channel_tv/code.html');
+        } else {
+          window.location.replace('./onboarding_3_interests/code.html');
+        }
+      } catch (err) {
+        console.error('[DEAD CHANNEL] Boot routing error:', err);
+        window.location.replace('./onboarding_1_welcome/code.html');
+      }
+    })();
+  </script>
+</body></html>

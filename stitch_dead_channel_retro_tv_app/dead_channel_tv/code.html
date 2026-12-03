@@ -1,0 +1,854 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEAD CHANNEL — TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#F58216',
+        'vintage-gold': '#D9A441',
+        'neon-green': '#45DFA4',
+        'live-red': '#BA1A1A',
+        'on-live-red': '#FFFFFF',
+        'light-primary': '#944A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F58216',
+        'light-on-primary-container': '#301400',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#006C4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00B781',
+        'light-on-tertiary-container': '#002114',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCB',
+        'light-on-surface-variant': '#564336',
+        'light-outline': '#8A7263',
+        'light-outline-variant': '#DDC1B0',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB784',
+        'dark-primary': '#F58216',
+        'dark-on-primary': '#2B1100',
+        'dark-primary-container': '#944A00',
+        'dark-on-primary-container': '#FFDCC6',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5F4100',
+        'dark-on-secondary-container': '#FFDEAA',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#005137',
+        'dark-on-tertiary-container': '#BEFFDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12100E',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#100E0C',
+        'dark-surface-bright': '#383432',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#F5EFEA',
+        'dark-surface-variant': '#564336',
+        'dark-on-surface-variant': '#DDC1B0',
+        'dark-outline': '#A58C7C',
+        'dark-outline-variant': '#3E2D21',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#1E1B19',
+        'dark-inverse-primary': '#944A00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'channel-glitch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'channel-glitch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'channel-glitch': 'steps(4, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.28) 3px,
+        rgba(0, 0, 0, 0.28) 4px
+      );
+    }
+    .crt-vignette {
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.72);
+    }
+    .crt-static-noise {
+      background-image: repeating-radial-gradient(
+        circle at 20% 30%,
+        rgba(255, 255, 255, 0.22) 0,
+        rgba(245, 130, 22, 0.14) 1px,
+        rgba(0, 0, 0, 0.7) 2px
+      );
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-background antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[430px] mx-auto bg-dark-background relative shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Header -->
+    <header class="sticky top-0 z-30 bg-dark-background/95 border-b border-dark-outline-variant/50 px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-col items-start">
+          <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true" class="text-vintage-gold mb-0.5 ml-1">
+            <path d="M7 1L13 6L19 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <rect x="4" y="6" width="18" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect>
+          </svg>
+          <span class="font-display text-headline-lg-mobile italic tracking-tight text-dark-on-surface leading-none drop-shadow-[1px_1px_0px_rgba(245,130,22,0.55)]" data-design-text-token="headline-lg-mobile">
+            DEAD CHANNEL
+          </span>
+        </div>
+      </div>
+
+      <!-- Profile Avatar with Neon Green Online Dot -->
+      <div class="relative">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Aryan profile" class="w-10 h-10 rounded-full overflow-hidden border border-vintage-gold/70 bg-dark-surface-container-high shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbDEgXScprtUtt1veMjY_hy6m_8xt1xFvJy7ZPNnTln7ZdOK62Ngq8vzN-UAT1xOK1jEggs-fn6HsqTMQda-tVVTjMfz6gLX0OjAJ9myhKZn_tTmDKKNNrcfpaVQlK2_IEJV6fOFEKKXpQn4FGesJngxqY3nXrzJn0dW3TnaW9fyLJlDzJ_bKHhhdklytpta7w2UVNol3NSZikkbq6zxEdD_NiVIWCZFLOx9YPosHcLxx0F-eo" alt="Aryan avatar" class="w-full h-full object-cover">
+        </div>
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Online" class="absolute -bottom-0.5 -right-0.5 block w-3 h-3 rounded-full bg-neon-green ring-2 ring-dark-background"></span>
+      </div>
+    </header>
+
+    <!-- Main TV Experience -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+
+      <!-- Realistic Vintage CRT Television Centerpiece -->
+      <section aria-label="CRT Television Broadcast" class="rounded-xl p-gutter-md bg-gradient-to-b from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest border-2 border-vintage-gold/45 shadow-[0_14px_34px_rgba(0,0,0,0.7)]">
+        <!-- Inner Metallic Rim -->
+        <div class="rounded-lg p-gutter-xs bg-dark-surface-container-lowest border border-dark-outline-variant/70">
+          <!-- Curved CRT Glass Viewport -->
+          <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden bg-dark-surface-dim">
+            <img id="crt-broadcast-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs" alt="News 24 AI personalized broadcast" class="w-full h-full object-cover transition-opacity duration-channel-glitch ease-channel-glitch">
+            <video id="crt-broadcast-video" playsinline loop autoplay muted hidden class="w-full h-full object-cover transition-opacity duration-channel-glitch ease-channel-glitch"></video>
+
+            <!-- CRT Scanlines & Vignette -->
+            <div class="crt-scanlines crt-vignette absolute inset-0 pointer-events-none"></div>
+
+            <!-- Channel Switch Static Overlay (hidden by default) -->
+            <div id="crt-static-overlay" class="crt-static-noise absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-channel-glitch ease-channel-glitch flex items-center justify-center">
+              <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest/90 text-amber-glow border border-amber-glow/50">TUNING...</span>
+            </div>
+
+            <!-- Top Right LIVE Indicator -->
+            <div class="absolute top-gutter-md right-gutter-md z-10">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-sm bg-live-red text-on-live-red font-label text-label-md uppercase tracking-wider shadow-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-on-live-red" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">LIVE</span>
+              </span>
+            </div>
+
+            <!-- Bottom Breaking News Ticker -->
+            <div class="absolute inset-x-0 bottom-0 z-10 bg-dark-surface-container-lowest/90 border-t border-dark-outline-variant/60 px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="crt-tag" class="inline-block px-gutter-sm py-0.5 rounded-sm bg-live-red text-on-live-red font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+                  BREAKING NEWS
+                </span>
+              </div>
+              <p id="crt-headline" class="font-title text-title-md text-dark-on-surface text-pretty leading-snug" data-design-text-token="title-md">
+                Aryan ne aaj teesri chai pi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Channel Metadata & Sound Control -->
+      <section aria-label="Channel details" class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span id="channel-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md tabular-nums shrink-0">
+            <span data-design-text-token="label-md">CH 01</span>
+          </span>
+          <div class="min-w-0">
+            <h1 id="channel-title" class="font-headline text-headline-md text-dark-on-surface leading-tight" data-design-text-token="headline-md">
+              News 24
+            </h1>
+            <p id="channel-desc" class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Breaking news about your life!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="retry-video-btn" hidden data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Retry AI Video" title="Retry AI Video" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high text-amber-glow border border-amber-glow/60 hover:bg-dark-surface-bright active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow shrink-0">
+            <span class="material-symbols-outlined text-[20px]">refresh</span>
+          </button>
+          <button id="save-tape-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save Tape" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:border-amber-glow hover:text-amber-glow hover:bg-dark-surface-bright active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow shrink-0">
+            <span id="save-tape-icon" class="material-symbols-outlined text-[20px]">bookmark_border</span>
+          </button>
+          <button id="mute-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mute sound" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant hover:border-amber-glow hover:bg-dark-surface-bright active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow shrink-0">
+            <span id="mute-icon" class="material-symbols-outlined text-[20px]">volume_up</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tactile Remote Channel Controls -->
+      <section aria-label="Channel switcher" class="grid grid-cols-[auto_1fr_auto] gap-gutter-md items-stretch">
+        <button id="prev-channel-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Previous Channel" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright hover:border-amber-glow/60 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fast_rewind</span>
+        </button>
+
+        <button id="next-channel-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(245,130,22,0.45)] border border-amber-glow hover:brightness-110 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fast_forward</span>
+          <span data-design-text-token="label-lg">Next Channel</span>
+        </button>
+
+        <button id="surf-channel-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Randomize Channel" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright hover:border-amber-glow/60 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-glow">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shuffle</span>
+        </button>
+      </section>
+
+      <!-- Two Feature Cards: Group TV & Movie Trailers -->
+      <section aria-label="Featured experiences" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <a href="../dead_channel_squad/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col rounded-lg bg-dark-surface-container border border-neon-green/50 overflow-hidden hover:border-neon-green transition-colors duration-state-change ease-state-change">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-dark-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVJBY-CQMynMScQZVCE6ASXmyjqZMlV76Ip7OqwuCNM9RIeXgbmpIXMwQLsGa70ra11sJAc7mDEJvq7rxxKr44smQLqC2Gb9YJjfuh4RZ_uWEbsSN0k6X3Bz0kJ63LvpTtTSGMf3j9wq8hulR6py8bky93DuqIRdoA5VxHIGoBmBz5Iq46NjkbyET4TMw48k_u7A72_xkSOajbwhXajxgSN9jDGCxMMKiRu7JbLfD4SWdVqUG2xzao" alt="Friends watching Group TV together" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-neon-green shrink-0" aria-hidden="true">groups</span>
+                <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Group TV</h2>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Shows with your squad
+            </p>
+          </div>
+        </a>
+
+        <a href="../dead_channel_saved/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col rounded-lg bg-dark-surface-container border border-amber-glow/60 overflow-hidden hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-dark-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQQERcB9VCaOs3XGVhHNzVNrqSfdamkH4D1s7HBEwjl9AaLw-2NqI0bo6s8zt7uor7E_Hq-UkL2ycir-7ZgD0iA9mMwx9fB-AEya2GinaUvy-hXioDxUS8aO_Cf4pxsJQIJHqf8Jc3xw3xjIaq4Iyi0G-bMONKkyIPE5UP7elYDp8Ew4LorqyepeBh43ouGQYCQjYCdHLT18vMI7d6rgphwzUILXcvfYwg_BFEPwuMElsZBkDTFbSigO7D2Vk" alt="Cinema clapperboard for Movie Trailers" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-amber-glow shrink-0" aria-hidden="true">movie</span>
+                <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Movie Trailers</h2>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Your life. Cinematic.
+            </p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Create Your Own Broadcast CTA Card -->
+      <section aria-label="Create Your Own Broadcast">
+        <a href="../dead_channel_create_your_broadcast/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-amber-glow/60 shadow-[0_0_18px_rgba(245,130,22,0.16)] hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-dark-primary/15 border border-amber-glow/50 flex items-center justify-center text-amber-glow shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_to_queue</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface leading-tight" data-design-text-token="title-md">Create Your Own Broadcast</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Turn your day into an AI show</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-amber-glow shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Tonight's TV Guide (Up Next) -->
+      <section aria-label="Tonight&#39;s TV Guide" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Up Next on Your Dial</h2>
+          <span class="font-label text-label-sm text-vintage-gold tabular-nums" data-design-text-token="label-sm">GUIDE</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-ch-idx="1" class="guide-row w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-amber-glow font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">CH 02</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Late Night Roast</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Your weekend texts, live on stage</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">10:00 PM</span>
+          </button>
+
+          <button type="button" data-ch-idx="2" class="guide-row w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-vintage-gold font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">CH 03</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Chai Chronicles</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">24/7 kitchen drama and snacks</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">10:30 PM</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant/60 px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#tv" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-primary bg-dark-primary/10 shadow-[inset_0_0_12px_rgba(245,130,22,0.18)]">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tv</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">TV</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_squad/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Squad</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_awards/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Awards</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_saved/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dead_channel_profile/code.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="ca69c9350ac4a97c===../../images/crt_news_anchor.jpg|||e3941d4b085dd5b0===../../images/crt_sitcom_channel.jpg|||b816551e3201c03f===../../images/crt_cooking_channel.jpg">
+    (function () {
+      var auth = window.DeadChannelAuth;
+      var api = window.DeadChannelAPI;
+      var imgEl = document.getElementById('crt-broadcast-img');
+      var videoEl = document.getElementById('crt-broadcast-video');
+      var staticEl = document.getElementById('crt-static-overlay');
+      var tagEl = document.getElementById('crt-tag');
+      var headlineEl = document.getElementById('crt-headline');
+      var badgeEl = document.getElementById('channel-badge').querySelector('span');
+      var titleEl = document.getElementById('channel-title');
+      var descEl = document.getElementById('channel-desc');
+      var muteBtn = document.getElementById('mute-btn');
+      var muteIcon = document.getElementById('mute-icon');
+      var saveBtn = document.getElementById('save-tape-btn');
+      var saveIcon = document.getElementById('save-tape-icon');
+      var retryBtn = document.getElementById('retry-video-btn');
+      var guideListEl = document.querySelector('section[aria-label="Tonight\'s TV Guide"] > div.flex.flex-col');
+
+      var FALLBACK_IMG = 'https://lh3.googleusercontent.com/aida/ALJJyrCGC-L1UCWCp3IbbXg_XJMXgxYda2zIZqFr0delslo8Ecph2NEKio4nT0PchJanQjbbj7ptkXUFppWM3NOY8bLmILbHWDjvU9LSSlxrfdetyu2NQqwqHbK-lLf9uQFEiGEydxTLFs_9bzOyUkkGxXD6hvjVOmAVqVPqL2MM2ZxJdRKaN9e2qeMrhrIMq1eX7SzKpE_HAUZ3EQR_9GEciXN4Rorix1JGRupVfpx578wsZnjJpFE1KunCRPs';
+
+      var channels = [
+        {
+          id: null,
+          num: 'CH 01',
+          title: 'News 24',
+          desc: 'Breaking news about your life!',
+          tag: 'BREAKING NEWS',
+          headline: 'Aryan ne aaj teesri chai pi.',
+          genre: 'news',
+          img: FALLBACK_IMG,
+        },
+        {
+          id: null,
+          num: 'CH 02',
+          title: 'Late Night Roast',
+          desc: 'Your weekend texts, live on stage.',
+          tag: 'MONOLOGUE',
+          headline: 'Squad agrees: 11 PM "on my way" means midnight.',
+          genre: 'entertainment',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBD0wmxDAAJz-dzE7JPl_Ohui9l5qVgQUJdUAQcCr_0IGjsRSUX-2g352qAbT8njGjfGi83PcGv1Ux2rIo6RFXcCu5nH7Yq32xHmKZbvOm5aWmfJ9bHvtYBRnlkZ1zxRGBybsLPX0lA3JEGXcqrcrN28mTEMh_gDyVGMTR-wtFGExamd19dYBeRO0evVTwXqITGfTfKSCY-O6HIvzgK10Ig04HLlICvX5w1XWbczjnq8v7wV99Zh8WTtOEup80',
+        },
+        {
+          id: null,
+          num: 'CH 03',
+          title: 'Chai Chronicles',
+          desc: '24/7 kitchen drama and snacks.',
+          tag: 'COOKING SPECIAL',
+          headline: 'Chef Aryan attempts midnight Maggi without burning the pan.',
+          genre: 'entertainment',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDiJ9n6373Aa8Fp7PulvBUt7aJ5EVCa1aYnoSLLHHnydlRMNKsAugr_UkOp0g1mFoZ97ZTnEO3hmC_uLaT9UV8ZrzATpS7EmMZdPfnPPd3Vj7sR1PoZD9djl42EpGMKmpag2y6RxyaPHH3CLhCdT5wmdLxNMF2cOiaOM-NUUNAbf0oyKlDRv_u2MNpY1DWafcqEeG-tybbjq_92RF0XsaL5R2MHVf-JXfGYxcFwa-BcG4Pp8v0DUWc0gpo43bLo',
+        },
+      ];
+
+      var currentIndex = 0;
+      var currentUserId = null;
+      var isMuted = true;
+      var savedIds = new Set();
+      var activeSquadId = null;
+      var activeSquadName = '';
+      var pollTimer = null;
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearTimeout(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function extractScriptSnippet(scriptJson, fallback) {
+        if (!scriptJson || typeof scriptJson !== 'object') return fallback || '';
+        var scenes = Array.isArray(scriptJson.scenes) ? scriptJson.scenes : [];
+        var first = scenes[0] && typeof scenes[0] === 'object' ? scenes[0] : {};
+        if (first.voiceover) return String(first.voiceover).slice(0, 140);
+        if (Array.isArray(first.dialogue) && first.dialogue[0] && first.dialogue[0].line) {
+          return String(first.dialogue[0].line).slice(0, 140);
+        }
+        if (first.on_screen_text && typeof first.on_screen_text === 'object') {
+          if (first.on_screen_text.ticker) return String(first.on_screen_text.ticker).slice(0, 140);
+          if (first.on_screen_text.headline) return String(first.on_screen_text.headline).slice(0, 140);
+        }
+        return fallback || '';
+      }
+
+      function getStatusTag(status, defaultTag) {
+        if (status === 'queued') return 'QUEUED AI BROADCAST...';
+        if (status === 'scripting') return 'WRITING AI SCRIPT...';
+        if (status === 'rendering') return 'RENDERING AI VIDEO...';
+        if (status === 'script_ready') return 'SCRIPT READY';
+        if (status === 'failed') return 'BROADCAST FAILED';
+        return defaultTag || 'LIVE';
+      }
+
+      function updateRetryUI(ch) {
+        var canRetry = Boolean(
+          ch &&
+          ch.id &&
+          currentUserId &&
+          ch.creator_id === currentUserId &&
+          (ch.status === 'script_ready' || ch.status === 'failed')
+        );
+        if (canRetry) retryBtn.removeAttribute('hidden');
+        else retryBtn.setAttribute('hidden', '');
+      }
+
+      function scheduleStatusPoll(broadcastId, attemptsLeft) {
+        stopPolling();
+        if (!broadcastId || attemptsLeft <= 0) return;
+        pollTimer = setTimeout(async function () {
+          try {
+            var st = await api.getAIBroadcastStatus(broadcastId);
+            var ch = channels[currentIndex];
+            if (!ch || ch.id !== broadcastId) return;
+            ch.status = st.status;
+            ch.video_path = st.video_path || ch.video_path;
+            ch.error_message = st.error_message || null;
+            if (st.script_json) ch.script_json = st.script_json;
+            if (st.headline) ch.headline = st.headline;
+            if (st.title) ch.title = st.title;
+
+            if (st.status === 'ready' && (st.video_path || ch.video_url)) {
+              await renderCurrentBroadcast(ch, true);
+              auth.showToast('AI video broadcast is live!', false);
+            } else if (st.status === 'script_ready' || st.status === 'failed') {
+              await renderCurrentBroadcast(ch, true);
+              auth.showToast(st.error_message || 'Video rendering paused; script is ready.', true);
+            } else {
+              scheduleStatusPoll(broadcastId, attemptsLeft - 1);
+            }
+          } catch (e) {
+            if (attemptsLeft <= 1 && auth && auth.showToast) {
+              auth.showToast('AI server unreachable — showing script preview.', true);
+              return;
+            }
+            scheduleStatusPoll(broadcastId, attemptsLeft - 1);
+          }
+        }, 4000);
+      }
+
+      function showImageFallback(src, alt) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.setAttribute('hidden', '');
+        imgEl.src = src || FALLBACK_IMG;
+        imgEl.alt = alt || 'DEAD CHANNEL broadcast';
+        imgEl.removeAttribute('hidden');
+      }
+
+      videoEl.addEventListener('error', function () {
+        var ch = channels[currentIndex];
+        showImageFallback(ch && ch.img, ch && ch.title);
+      });
+
+      function updateSaveUI() {
+        var ch = channels[currentIndex];
+        var isSaved = Boolean(ch && ch.id && savedIds.has(ch.id));
+        saveBtn.setAttribute('aria-pressed', String(isSaved));
+        saveIcon.textContent = isSaved ? 'bookmark' : 'bookmark_border';
+        if (isSaved) {
+          saveBtn.classList.add('text-amber-glow', 'border-amber-glow');
+          saveBtn.classList.remove('text-dark-on-surface-variant', 'border-dark-outline-variant');
+        } else {
+          saveBtn.classList.remove('text-amber-glow', 'border-amber-glow');
+          saveBtn.classList.add('text-dark-on-surface-variant', 'border-dark-outline-variant');
+        }
+      }
+
+      async function renderCurrentBroadcast(ch, skipSync) {
+        stopPolling();
+        var isPending = ch.status === 'queued' || ch.status === 'scripting' || ch.status === 'rendering';
+        var baseTag = getStatusTag(ch.status, ch.tag);
+        var scriptSnippet = extractScriptSnippet(ch.script_json, '');
+        tagEl.textContent = activeSquadName ? ('GROUP TV · ' + baseTag) : baseTag;
+        headlineEl.textContent = ch.headline || scriptSnippet || ch.title;
+        badgeEl.textContent = ch.num || 'CH 01';
+        titleEl.textContent = ch.title || 'DEAD CHANNEL';
+        if (activeSquadName) {
+          descEl.textContent = 'Watching with ' + activeSquadName;
+        } else if (ch.status === 'script_ready') {
+          descEl.textContent = (scriptSnippet ? scriptSnippet + ' · ' : '') + 'Script ready · Tap refresh to retry video';
+        } else if (ch.status === 'failed') {
+          descEl.textContent = ch.error_message || 'Video render failed · Tap refresh to retry';
+        } else if (isPending && scriptSnippet) {
+          descEl.textContent = scriptSnippet;
+        } else {
+          descEl.textContent = ch.desc || scriptSnippet || '';
+        }
+        updateSaveUI();
+        updateRetryUI(ch);
+
+        var mediaUrl = null;
+        if (auth && auth.isConfigured() && (ch.video_path || ch.video_url)) {
+          try {
+            mediaUrl = await api.resolveBroadcastMediaUrl(ch);
+          } catch (e) {
+            mediaUrl = null;
+          }
+        }
+
+        if (mediaUrl) {
+          imgEl.setAttribute('hidden', '');
+          videoEl.removeAttribute('hidden');
+          videoEl.muted = isMuted;
+          videoEl.src = mediaUrl;
+          videoEl.play().catch(function () {});
+        } else {
+          showImageFallback(ch.img || ch.thumbnail_url, ch.title);
+        }
+
+        if (isPending && ch.id && auth && auth.isConfigured()) {
+          scheduleStatusPoll(ch.id, 60);
+        }
+
+        if (!skipSync && activeSquadId && ch.id && auth && auth.isConfigured()) {
+          api.setSquadGroupTV(activeSquadId, ch.id, true).catch(function () {});
+        }
+      }
+
+      function switchChannel(nextIdx, skipSync) {
+        if (channels.length === 0) return;
+        currentIndex = (nextIdx + channels.length) % channels.length;
+        var ch = channels[currentIndex];
+        staticEl.classList.remove('opacity-0');
+        staticEl.classList.add('opacity-100');
+        setTimeout(function () {
+          renderCurrentBroadcast(ch, skipSync);
+          staticEl.classList.remove('opacity-100');
+          staticEl.classList.add('opacity-0');
+        }, 160);
+      }
+
+      document.getElementById('next-channel-btn').addEventListener('click', function () {
+        switchChannel(currentIndex + 1, false);
+      });
+      document.getElementById('prev-channel-btn').addEventListener('click', function () {
+        switchChannel(currentIndex - 1, false);
+      });
+      document.getElementById('surf-channel-btn').addEventListener('click', function () {
+        if (channels.length <= 1) return;
+        var next = Math.floor(Math.random() * channels.length);
+        if (next === currentIndex) next = (currentIndex + 1) % channels.length;
+        switchChannel(next, false);
+      });
+
+      function bindGuideRows() {
+        document.querySelectorAll('.guide-row').forEach(function (row) {
+          row.addEventListener('click', function () {
+            var targetIdx = parseInt(row.getAttribute('data-ch-idx'), 10);
+            if (!isNaN(targetIdx)) switchChannel(targetIdx, false);
+          });
+        });
+      }
+      bindGuideRows();
+
+      muteBtn.addEventListener('click', function () {
+        isMuted = !isMuted;
+        muteBtn.setAttribute('aria-pressed', String(!isMuted));
+        muteBtn.setAttribute('aria-label', isMuted ? 'Unmute sound' : 'Mute sound');
+        muteIcon.textContent = isMuted ? 'volume_off' : 'volume_up';
+        if (!videoEl.hasAttribute('hidden')) {
+          videoEl.muted = isMuted;
+          if (!isMuted) videoEl.play().catch(function () {});
+        }
+      });
+
+      function mapSavedCategory(ch) {
+        if (activeSquadId) return 'group';
+        if (ch.genre === 'news') return 'news';
+        if (ch.genre === 'movie') return 'trailers';
+        return 'comedy';
+      }
+
+      saveBtn.addEventListener('click', async function () {
+        var ch = channels[currentIndex];
+        if (!auth || !auth.isConfigured()) {
+          var next = saveBtn.getAttribute('aria-pressed') !== 'true';
+          saveBtn.setAttribute('aria-pressed', String(next));
+          saveIcon.textContent = next ? 'bookmark' : 'bookmark_border';
+          return;
+        }
+        if (!ch || !ch.id) {
+          auth.showToast('No broadcast selected to save.', true);
+          return;
+        }
+        saveBtn.disabled = true;
+        try {
+          if (savedIds.has(ch.id)) {
+            await api.unsaveTape(ch.id);
+            savedIds.delete(ch.id);
+            auth.showToast('Removed from Saved Tape Vault.', false);
+          } else {
+            await api.saveTape(ch.id, mapSavedCategory(ch));
+            savedIds.add(ch.id);
+            auth.showToast('Saved to Tape Vault!', false);
+          }
+          updateSaveUI();
+        } catch (err) {
+          auth.showToast(err.message || 'Could not update Saved Tape Vault', true);
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      retryBtn.addEventListener('click', async function () {
+        var ch = channels[currentIndex];
+        if (!ch || !ch.id || !auth || !auth.isConfigured()) return;
+        retryBtn.disabled = true;
+        try {
+          await api.retryAIBroadcast(ch.id);
+          ch.status = 'rendering';
+          ch.error_message = null;
+          await renderCurrentBroadcast(ch, true);
+          auth.showToast('Retrying AI video render...', false);
+        } catch (err) {
+          auth.showToast(err.message || 'Could not retry video render', true);
+        } finally {
+          retryBtn.disabled = false;
+        }
+      });
+
+      (async function init() {
+        if (!auth || !auth.isConfigured()) return;
+        var state = await auth.requireAuth({ requireOnboarding: true });
+        if (!state.session) return;
+        currentUserId = state.user ? state.user.id : null;
+
+        var params = new URLSearchParams(window.location.search);
+        var reqBroadcastId = params.get('broadcast_id');
+        activeSquadId = params.get('squad_id');
+
+        try {
+          var results = await Promise.all([
+            api.listBroadcasts(30),
+            api.listSavedTapes(),
+            activeSquadId ? api.listMySquads() : Promise.resolve([]),
+          ]);
+          var broadcasts = results[0] || [];
+          var saved = results[1] || [];
+          var squads = results[2] || [];
+
+          savedIds = new Set(saved.map(function (s) { return s.broadcast_id; }));
+
+          if (reqBroadcastId && !broadcasts.some(function (b) { return b.id === reqBroadcastId; })) {
+            var extraB = await api.getBroadcastById(reqBroadcastId);
+            if (extraB) broadcasts.unshift(extraB);
+          }
+
+          if (broadcasts.length > 0) {
+            channels = broadcasts.map(function (b, idx) {
+              var chMeta = b.channels || {};
+              return {
+                id: b.id,
+                creator_id: b.creator_id || null,
+                status: b.status || 'ready',
+                error_message: b.error_message || null,
+                num: chMeta.channel_num || ('CH ' + String(idx + 1).padStart(2, '0')),
+                title: b.title || chMeta.title || 'DEAD CHANNEL',
+                desc: chMeta.description || (b.vibe + ' · ' + b.genre),
+                tag: b.tag || 'LIVE',
+                headline: b.headline || b.story_prompt,
+                script_json: b.script_json || null,
+                genre: b.genre,
+                video_path: b.video_path,
+                video_url: b.video_url,
+                img: b.thumbnail_url || FALLBACK_IMG,
+              };
+            });
+          }
+
+          if (guideListEl && channels.length > 1) {
+            guideListEl.innerHTML = '';
+            channels.slice(0, 4).forEach(function (ch, idx) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.setAttribute('data-ch-idx', String(idx));
+              btn.className = 'guide-row w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-amber-glow/60 transition-colors duration-state-change';
+              btn.innerHTML =
+                '<div class="flex items-center gap-gutter-md min-w-0">' +
+                  '<span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-amber-glow font-label text-label-sm tabular-nums shrink-0"></span>' +
+                  '<div class="min-w-0">' +
+                    '<p class="font-title text-title-md text-dark-on-surface truncate"></p>' +
+                    '<p class="font-body text-body-sm text-dark-on-surface-variant truncate"></p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0">ON AIR</span>';
+              btn.querySelector('span').textContent = ch.num;
+              var ps = btn.querySelectorAll('p');
+              ps[0].textContent = ch.title;
+              ps[1].textContent = ch.headline;
+              guideListEl.appendChild(btn);
+            });
+            bindGuideRows();
+          }
+
+          var startIdx = 0;
+          if (activeSquadId) {
+            var sq = squads.find(function (s) { return s.id === activeSquadId; });
+            if (sq) {
+              activeSquadName = sq.name;
+              if (sq.active_broadcast_id) {
+                var sqIdx = channels.findIndex(function (c) { return c.id === sq.active_broadcast_id; });
+                if (sqIdx !== -1) startIdx = sqIdx;
+              }
+            }
+            api.subscribeSquadChanges(activeSquadId, function (updated) {
+              if (!updated || !updated.active_broadcast_id) return;
+              var targetIdx = channels.findIndex(function (c) { return c.id === updated.active_broadcast_id; });
+              if (targetIdx !== -1 && targetIdx !== currentIndex) {
+                switchChannel(targetIdx, true);
+              }
+            });
+          } else if (reqBroadcastId) {
+            var reqIdx = channels.findIndex(function (c) { return c.id === reqBroadcastId; });
+            if (reqIdx !== -1) startIdx = reqIdx;
+          }
+
+          currentIndex = startIdx;
+          await renderCurrentBroadcast(channels[currentIndex], !activeSquadId);
+        } catch (err) {
+          auth.showToast(err.message || 'Could not load TV channels', true);
+        }
+      })();
+    })();
+  </script>
+
+
+</body></html>
