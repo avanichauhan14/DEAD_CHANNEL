@@ -1,0 +1,9 @@
+FROM nginx:alpine
+
+WORKDIR /usr/share/nginx/html
+
+COPY stitch_dead_channel_retro_tv_app/ /usr/share/nginx/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

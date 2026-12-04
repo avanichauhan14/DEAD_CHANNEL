@@ -1,0 +1,41 @@
+services:
+
+  frontend:
+    image: kabir0901/dead-channel-frontend:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile/frontend
+    ports:
+      - "8080:80"
+
+  movie:
+    image: kabir0901/dead-channel-movie:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile/docker1
+    ports:
+      - "8501:8501"
+
+  entertainment:
+    image: kabir0901/dead-channel-entertainment:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile/docker2
+    ports:
+      - "8502:8502"
+
+  news:
+    image: kabir0901/dead-channel-news:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile/docker3
+    ports:
+      - "8503:8503"
+
+  sports:
+    image: kabir0901/dead-channel-sports:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile/docker4
+    ports:
+      - "8504:8504"
